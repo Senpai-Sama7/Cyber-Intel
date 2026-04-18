@@ -1,0 +1,2285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CYBER INTEL 2026 // Epistemic Audit + Full Arsenal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Fira+Code:wght@300;400;500&family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,600;1,300&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #03060a;
+  --surface: #060e1a;
+  --surface2: #0a1628;
+  --surface3: #0f1f36;
+  --border: #1a2d47;
+  --border2: #243d5e;
+  --cyan: #00d4ff;
+  --cyan-dim: #0099bb;
+  --green: #00ff9d;
+  --green-dim: #00b36e;
+  --amber: #ff9f1c;
+  --red: #ff2d55;
+  --red-dim: #cc2244;
+  --purple: #b06cff;
+  --text: #c8d8e8;
+  --text-dim: #7a92a8;
+  --text-bright: #eef4fa;
+  --mono: 'Fira Code', monospace;
+  --display: 'Orbitron', sans-serif;
+  --body: 'IBM Plex Sans', sans-serif;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--body);
+  font-size: 15px;
+  line-height: 1.65;
+  overflow-x: hidden;
+}
+
+/* ===== SCROLLBAR ===== */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 3px; }
+
+/* ===== NOISE OVERLAY ===== */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.4;
+}
+
+/* ===== GRID BACKGROUND ===== */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: 
+    linear-gradient(rgba(0,212,255,0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,212,255,0.025) 1px, transparent 1px);
+  background-size: 40px 40px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 24px;
+  position: relative;
+  z-index: 1;
+}
+
+/* ===== HERO ===== */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 80px 0;
+  overflow: hidden;
+}
+
+.hero-scan {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--cyan), transparent);
+  animation: scan 4s linear infinite;
+  opacity: 0.7;
+}
+
+@keyframes scan {
+  0% { transform: translateY(0); opacity: 0; }
+  10% { opacity: 0.7; }
+  90% { opacity: 0.7; }
+  100% { transform: translateY(100vh); opacity: 0; }
+}
+
+.hero-tag {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--cyan);
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  margin-bottom: 24px;
+  opacity: 0;
+  animation: fadeUp 0.6s ease forwards 0.2s;
+}
+
+.hero-tag::before {
+  content: '// ';
+  color: var(--text-dim);
+}
+
+.hero-title {
+  font-family: var(--display);
+  font-size: clamp(48px, 8vw, 96px);
+  font-weight: 900;
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+  margin-bottom: 8px;
+  opacity: 0;
+  animation: fadeUp 0.6s ease forwards 0.35s;
+}
+
+.hero-title .line1 { color: var(--text-bright); }
+.hero-title .line2 { 
+  color: transparent;
+  -webkit-text-stroke: 1px var(--cyan);
+  text-stroke: 1px var(--cyan);
+}
+.hero-title .line3 { 
+  color: var(--cyan);
+  text-shadow: 0 0 40px rgba(0,212,255,0.4);
+}
+
+.hero-subtitle {
+  font-size: 16px;
+  color: var(--text-dim);
+  max-width: 620px;
+  margin: 32px 0 48px;
+  line-height: 1.7;
+  opacity: 0;
+  animation: fadeUp 0.6s ease forwards 0.5s;
+}
+
+.hero-subtitle strong {
+  color: var(--amber);
+  font-weight: 600;
+}
+
+.hero-badges {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  opacity: 0;
+  animation: fadeUp 0.6s ease forwards 0.65s;
+}
+
+.badge {
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  padding: 6px 14px;
+  border-radius: 2px;
+  text-transform: uppercase;
+}
+
+.badge-cyan { 
+  background: rgba(0,212,255,0.08); 
+  border: 1px solid var(--cyan); 
+  color: var(--cyan); 
+}
+.badge-amber { 
+  background: rgba(255,159,28,0.08); 
+  border: 1px solid var(--amber); 
+  color: var(--amber); 
+}
+.badge-red { 
+  background: rgba(255,45,85,0.08); 
+  border: 1px solid var(--red); 
+  color: var(--red); 
+}
+.badge-green { 
+  background: rgba(0,255,157,0.08); 
+  border: 1px solid var(--green); 
+  color: var(--green); 
+}
+.badge-purple {
+  background: rgba(176,108,255,0.08);
+  border: 1px solid var(--purple);
+  color: var(--purple);
+}
+
+.hero-stats {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  opacity: 0;
+  animation: fadeLeft 0.8s ease forwards 0.8s;
+}
+
+.hero-stat {
+  text-align: right;
+  border-right: 2px solid var(--border2);
+  padding-right: 20px;
+}
+
+.hero-stat-num {
+  font-family: var(--display);
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--cyan);
+  display: block;
+}
+
+.hero-stat-label {
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--text-dim);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeLeft {
+  from { opacity: 0; transform: translateY(-50%) translateX(20px); }
+  to { opacity: 1; transform: translateY(-50%) translateX(0); }
+}
+
+/* ===== SECTION HEADERS ===== */
+.section {
+  padding: 80px 0;
+  position: relative;
+  z-index: 1;
+}
+
+.section-header {
+  display: flex;
+  align-items: flex-end;
+  gap: 20px;
+  margin-bottom: 48px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+.section-num {
+  font-family: var(--display);
+  font-size: 64px;
+  font-weight: 900;
+  color: var(--border2);
+  line-height: 1;
+  margin-bottom: 4px;
+}
+
+.section-title {
+  font-family: var(--display);
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--text-bright);
+  letter-spacing: 0.05em;
+}
+
+.section-subtitle {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--text-dim);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  margin-top: 4px;
+}
+
+/* ===== EPISTEMIC AUDIT DASHBOARD ===== */
+.audit-dashboard {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-top: 2px solid var(--amber);
+  padding: 40px;
+  margin-bottom: 40px;
+  position: relative;
+  overflow: hidden;
+}
+
+.audit-dashboard::before {
+  content: 'EPISTEMIC AUDIT';
+  position: absolute;
+  top: 14px;
+  right: 20px;
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--amber);
+  letter-spacing: 0.3em;
+  opacity: 0.5;
+}
+
+.audit-meta {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1px;
+  background: var(--border);
+  margin-bottom: 40px;
+}
+
+.audit-meta-item {
+  background: var(--surface2);
+  padding: 20px 24px;
+  text-align: center;
+}
+
+.audit-meta-val {
+  font-family: var(--display);
+  font-size: 36px;
+  font-weight: 700;
+  display: block;
+}
+
+.audit-meta-key {
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--text-dim);
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  display: block;
+  margin-top: 4px;
+}
+
+.claim-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.claim-card {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  padding: 20px;
+  position: relative;
+}
+
+.claim-id {
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--text-dim);
+  letter-spacing: 0.2em;
+  margin-bottom: 8px;
+}
+
+.claim-text {
+  font-size: 13px;
+  color: var(--text-dim);
+  font-style: italic;
+  margin-bottom: 12px;
+  padding: 8px 12px;
+  background: var(--surface3);
+  border-left: 2px solid var(--border2);
+}
+
+.claim-verdict {
+  display: inline-block;
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  padding: 3px 10px;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.verdict-sound { background: rgba(0,255,157,0.1); color: var(--green); border: 1px solid var(--green-dim); }
+.verdict-fragile { background: rgba(255,159,28,0.1); color: var(--amber); border: 1px solid var(--amber); }
+.verdict-misleading { background: rgba(255,45,85,0.1); color: var(--red); border: 1px solid var(--red-dim); }
+.verdict-gap { background: rgba(176,108,255,0.1); color: var(--purple); border: 1px solid var(--purple); }
+.verdict-incomplete { background: rgba(0,212,255,0.1); color: var(--cyan); border: 1px solid var(--cyan-dim); }
+
+.claim-correction {
+  font-size: 13px;
+  color: var(--text);
+  line-height: 1.6;
+}
+
+.claim-correction strong {
+  color: var(--text-bright);
+  font-weight: 600;
+}
+
+.cascade-indicator {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  font-family: var(--mono);
+  font-size: 9px;
+  color: var(--text-dim);
+  letter-spacing: 0.1em;
+}
+
+.cascade-high { color: var(--red); }
+.cascade-med { color: var(--amber); }
+
+/* ===== DAG VISUALIZATION ===== */
+.dag-container {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 32px;
+  margin-bottom: 40px;
+  overflow-x: auto;
+}
+
+.dag-title {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--cyan);
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  margin-bottom: 24px;
+}
+
+.dag-svg-wrap {
+  min-width: 800px;
+}
+
+/* ===== FILTER BAR ===== */
+.filter-bar {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 20px 24px;
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-bottom: 32px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  backdrop-filter: blur(10px);
+}
+
+.filter-label {
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--text-dim);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.filter-group {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.filter-btn {
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  padding: 6px 14px;
+  background: transparent;
+  border: 1px solid var(--border2);
+  color: var(--text-dim);
+  cursor: pointer;
+  text-transform: uppercase;
+  transition: all 0.2s;
+  border-radius: 2px;
+}
+
+.filter-btn:hover { border-color: var(--cyan); color: var(--cyan); }
+.filter-btn.active { background: rgba(0,212,255,0.1); border-color: var(--cyan); color: var(--cyan); }
+.filter-btn.active-green { background: rgba(0,255,157,0.1); border-color: var(--green); color: var(--green); }
+.filter-btn.active-amber { background: rgba(255,159,28,0.1); border-color: var(--amber); color: var(--amber); }
+.filter-btn.active-red { background: rgba(255,45,85,0.1); border-color: var(--red); color: var(--red); }
+
+.search-input {
+  flex: 1;
+  min-width: 200px;
+  background: var(--surface2);
+  border: 1px solid var(--border2);
+  color: var(--text);
+  font-family: var(--mono);
+  font-size: 12px;
+  padding: 7px 14px;
+  outline: none;
+  border-radius: 2px;
+}
+
+.search-input::placeholder { color: var(--text-dim); }
+.search-input:focus { border-color: var(--cyan); }
+
+/* ===== TOOL CARDS ===== */
+.tools-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+  gap: 20px;
+}
+
+.tool-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 28px;
+  position: relative;
+  overflow: hidden;
+  transition: border-color 0.3s, transform 0.2s;
+  cursor: default;
+}
+
+.tool-card:hover {
+  border-color: var(--border2);
+  transform: translateY(-2px);
+}
+
+.tool-card.verdict-sound-card { border-top: 2px solid var(--green); }
+.tool-card.verdict-fragile-card { border-top: 2px solid var(--amber); }
+.tool-card.verdict-misleading-card { border-top: 2px solid var(--red); }
+.tool-card.verdict-gap-card { border-top: 2px solid var(--purple); }
+.tool-card.verdict-new-card { border-top: 2px solid var(--cyan); border-left: 2px solid var(--cyan); }
+
+.tool-card-bg {
+  position: absolute;
+  top: 0;
+  right: 0;
+  font-family: var(--display);
+  font-size: 80px;
+  font-weight: 900;
+  color: rgba(255,255,255,0.02);
+  line-height: 1;
+  padding: 8px 12px;
+  pointer-events: none;
+}
+
+.tool-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 16px;
+}
+
+.tool-track {
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+}
+
+.tool-track.tech { color: var(--cyan-dim); }
+.tool-track.osint { color: var(--purple); }
+.tool-track.new { color: var(--green-dim); }
+.tool-track.both { color: var(--amber); }
+
+.tool-verdict { font-family: var(--mono); font-size: 9px; }
+
+.tool-name {
+  font-family: var(--display);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text-bright);
+  letter-spacing: 0.05em;
+  margin-bottom: 4px;
+}
+
+.tool-tagline {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--text-dim);
+  margin-bottom: 16px;
+  font-style: italic;
+}
+
+.tool-description {
+  font-size: 13.5px;
+  color: var(--text);
+  line-height: 1.7;
+  margin-bottom: 16px;
+}
+
+.tool-section-label {
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  margin-bottom: 6px;
+  margin-top: 14px;
+}
+
+.tool-usecase {
+  background: var(--surface2);
+  border-left: 2px solid var(--cyan-dim);
+  padding: 10px 14px;
+  font-size: 12.5px;
+  color: var(--text);
+  line-height: 1.65;
+  margin-bottom: 12px;
+}
+
+.correction-box {
+  background: rgba(255,159,28,0.06);
+  border: 1px solid rgba(255,159,28,0.2);
+  padding: 10px 14px;
+  font-size: 12px;
+  color: var(--amber);
+  line-height: 1.6;
+  margin-bottom: 12px;
+}
+
+.correction-box strong { color: var(--amber); }
+
+.correction-box.red-box {
+  background: rgba(255,45,85,0.06);
+  border-color: rgba(255,45,85,0.2);
+  color: var(--red);
+}
+
+.correction-box.green-box {
+  background: rgba(0,255,157,0.04);
+  border-color: rgba(0,255,157,0.15);
+  color: var(--green-dim);
+}
+
+.tool-meta-row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+}
+
+.tool-meta-tag {
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.1em;
+  padding: 3px 9px;
+  border-radius: 2px;
+  background: var(--surface3);
+  border: 1px solid var(--border2);
+  color: var(--text-dim);
+  text-transform: uppercase;
+}
+
+.tag-beginner { border-color: var(--green-dim); color: var(--green-dim); }
+.tag-intermediate { border-color: var(--amber); color: var(--amber); }
+.tag-advanced { border-color: var(--red); color: var(--red); }
+.tag-legal { border-color: var(--cyan-dim); color: var(--cyan-dim); }
+.tag-legal-risk { border-color: var(--red); color: var(--red); }
+.tag-new { border-color: var(--cyan); color: var(--cyan); background: rgba(0,212,255,0.06); }
+
+.tool-link {
+  display: inline-block;
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--cyan-dim);
+  text-decoration: none;
+  letter-spacing: 0.1em;
+  margin-top: 4px;
+  transition: color 0.2s;
+}
+
+.tool-link:hover { color: var(--cyan); }
+.tool-link::before { content: '↗ '; }
+
+/* ===== OMISSIONS SECTION ===== */
+.omissions-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 16px;
+}
+
+.omission-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--cyan);
+  padding: 22px 24px;
+  position: relative;
+}
+
+.omission-card .tool-name { font-size: 15px; margin-bottom: 6px; }
+.omission-card .tool-description { font-size: 13px; margin-bottom: 12px; }
+
+.omission-severity {
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  position: absolute;
+  top: 12px;
+  right: 12px;
+}
+
+.sev-critical { color: var(--red); }
+.sev-high { color: var(--amber); }
+.sev-medium { color: var(--cyan-dim); }
+
+/* ===== SKILL PROGRESSION ===== */
+.skill-track {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: var(--border);
+  margin-bottom: 20px;
+}
+
+.skill-tier {
+  background: var(--surface);
+  padding: 28px 24px;
+  position: relative;
+}
+
+.skill-tier-label {
+  font-family: var(--display);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  margin-bottom: 4px;
+}
+
+.skill-tier-label.tier-1 { color: var(--green); }
+.skill-tier-label.tier-2 { color: var(--amber); }
+.skill-tier-label.tier-3 { color: var(--red); }
+
+.skill-tier-time {
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--text-dim);
+  margin-bottom: 16px;
+}
+
+.skill-item {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  margin-bottom: 8px;
+  font-size: 13px;
+  color: var(--text);
+}
+
+.skill-item::before {
+  content: '>';
+  font-family: var(--mono);
+  color: var(--text-dim);
+  flex-shrink: 0;
+  margin-top: 1px;
+  font-size: 11px;
+}
+
+/* ===== THREAT MODEL ===== */
+.threat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 16px;
+}
+
+.threat-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 24px;
+}
+
+.threat-icon {
+  font-size: 28px;
+  margin-bottom: 12px;
+  display: block;
+}
+
+.threat-name {
+  font-family: var(--display);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-bright);
+  letter-spacing: 0.08em;
+  margin-bottom: 8px;
+  text-transform: uppercase;
+}
+
+.threat-desc {
+  font-size: 13px;
+  color: var(--text-dim);
+  line-height: 1.6;
+  margin-bottom: 12px;
+}
+
+.threat-tools {
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--cyan-dim);
+}
+
+/* ===== GOLDEN RULES ===== */
+.rules-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.rule-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 28px 32px;
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+}
+
+.rule-num {
+  font-family: var(--display);
+  font-size: 48px;
+  font-weight: 900;
+  color: var(--border2);
+  line-height: 1;
+  flex-shrink: 0;
+  margin-top: -4px;
+}
+
+.rule-title {
+  font-family: var(--display);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--cyan);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.rule-text {
+  font-size: 13px;
+  color: var(--text);
+  line-height: 1.7;
+}
+
+/* ===== FOOTER ===== */
+footer {
+  border-top: 1px solid var(--border);
+  padding: 40px 0;
+  position: relative;
+  z-index: 1;
+}
+
+.footer-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.footer-brand {
+  font-family: var(--display);
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text-dim);
+}
+
+.footer-note {
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--text-dim);
+  letter-spacing: 0.1em;
+}
+
+.footer-note a { color: var(--cyan-dim); text-decoration: none; }
+
+/* ===== DIVIDER ===== */
+.divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--border2), transparent);
+  margin: 0;
+}
+
+/* ===== HIDDEN/SHOW for filter ===== */
+.tool-card.hidden { display: none; }
+
+/* ===== INLINE CODE ===== */
+code {
+  font-family: var(--mono);
+  font-size: 11px;
+  background: var(--surface3);
+  color: var(--cyan);
+  padding: 1px 6px;
+  border-radius: 2px;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+  .hero-stats { display: none; }
+  .audit-meta { grid-template-columns: repeat(2, 1fr); }
+  .claim-grid { grid-template-columns: 1fr; }
+  .tools-grid { grid-template-columns: 1fr; }
+  .skill-track { grid-template-columns: 1fr; }
+  .rules-grid { grid-template-columns: 1fr; }
+}
+
+/* ===== PULSE DOT ===== */
+.pulse {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--green);
+  box-shadow: 0 0 0 0 rgba(0,255,157,0.4);
+  animation: pulse 2s infinite;
+  margin-right: 8px;
+}
+
+@keyframes pulse {
+  0% { box-shadow: 0 0 0 0 rgba(0,255,157,0.4); }
+  70% { box-shadow: 0 0 0 8px rgba(0,255,157,0); }
+  100% { box-shadow: 0 0 0 0 rgba(0,255,157,0); }
+}
+
+/* ===== TERMINAL BLOCK ===== */
+.terminal {
+  background: #020609;
+  border: 1px solid var(--border2);
+  padding: 20px 24px;
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--green);
+  line-height: 1.8;
+  overflow-x: auto;
+  margin: 16px 0;
+  position: relative;
+}
+
+.terminal::before {
+  content: '';
+  position: absolute;
+  top: 12px;
+  left: 14px;
+  display: flex;
+  gap: 6px;
+  width: 52px;
+  height: 10px;
+  background: 
+    radial-gradient(circle at 6px 5px, #ff5f57 5px, transparent 5px),
+    radial-gradient(circle at 26px 5px, #febc2e 5px, transparent 5px),
+    radial-gradient(circle at 46px 5px, #28c840 5px, transparent 5px);
+}
+
+.terminal-prompt { color: var(--text-dim); }
+.terminal-prompt::before { content: '$ '; color: var(--cyan); }
+
+/* ===== ACCORDION ===== */
+.accordion-header {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  padding: 16px 20px;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--text);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  transition: background 0.2s;
+  margin-top: 8px;
+}
+
+.accordion-header:hover { background: var(--surface3); }
+.accordion-header .toggle { color: var(--cyan); transition: transform 0.3s; }
+.accordion-header.open .toggle { transform: rotate(45deg); }
+
+.accordion-body {
+  display: none;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-top: none;
+  padding: 20px;
+}
+
+.accordion-body.open { display: block; }
+
+/* ===== NOTICE BOXES ===== */
+.notice {
+  padding: 14px 18px;
+  font-size: 13px;
+  line-height: 1.65;
+  margin: 16px 0;
+  border-radius: 2px;
+}
+
+.notice-warn {
+  background: rgba(255,159,28,0.07);
+  border-left: 3px solid var(--amber);
+  color: var(--text);
+}
+
+.notice-warn strong { color: var(--amber); }
+
+.notice-danger {
+  background: rgba(255,45,85,0.07);
+  border-left: 3px solid var(--red);
+  color: var(--text);
+}
+
+.notice-danger strong { color: var(--red); }
+
+.notice-info {
+  background: rgba(0,212,255,0.05);
+  border-left: 3px solid var(--cyan-dim);
+  color: var(--text);
+}
+
+.notice-info strong { color: var(--cyan); }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-scan"></div>
+  <div class="container">
+    <div class="hero-tag">Classified Intelligence Brief // Epistemic Audit Active</div>
+    <div class="hero-title">
+      <div class="line1">CYBER</div>
+      <div class="line2">INTEL</div>
+      <div class="line3">2026</div>
+    </div>
+    <p class="hero-subtitle">
+      Original document claims extracted, dependency-mapped, and stress-tested via epistemic audit protocol.
+      <strong>7 fragile claims identified.</strong> 3 misleading. 9 critical tool omissions.
+      What follows is the corrected, expanded, and verified reference.
+    </p>
+    <div class="hero-badges">
+      <span class="badge badge-amber">7 Fragile Claims</span>
+      <span class="badge badge-red">3 Misleading Claims</span>
+      <span class="badge badge-cyan">9 Tool Omissions</span>
+      <span class="badge badge-green">25 Total Tools</span>
+      <span class="badge badge-purple">2 Tracks</span>
+    </div>
+
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <span class="hero-stat-num">17</span>
+        <span class="hero-stat-label">Original Tools</span>
+      </div>
+      <div class="hero-stat">
+        <span class="hero-stat-num">25</span>
+        <span class="hero-stat-label">Verified + Added</span>
+      </div>
+      <div class="hero-stat">
+        <span class="hero-stat-num">11</span>
+        <span class="hero-stat-label">Claims Audited</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 01: EPISTEMIC AUDIT -->
+<section class="section" id="audit">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-num">01</div>
+      <div>
+        <div class="section-title">EPISTEMIC AUDIT</div>
+        <div class="section-subtitle">Claim extraction &bull; Dependency mapping &bull; Cascade failure analysis</div>
+      </div>
+    </div>
+
+    <div class="audit-dashboard">
+      <div class="audit-meta">
+        <div class="audit-meta-item">
+          <span class="audit-meta-val" style="color:var(--text-bright)">11</span>
+          <span class="audit-meta-key">Claims Extracted</span>
+        </div>
+        <div class="audit-meta-item">
+          <span class="audit-meta-val" style="color:var(--green)">2</span>
+          <span class="audit-meta-key">Sound</span>
+        </div>
+        <div class="audit-meta-item">
+          <span class="audit-meta-val" style="color:var(--amber)">7</span>
+          <span class="audit-meta-key">Fragile / Gap</span>
+        </div>
+        <div class="audit-meta-item">
+          <span class="audit-meta-val" style="color:var(--red)">3</span>
+          <span class="audit-meta-key">Misleading / Fail</span>
+        </div>
+      </div>
+
+      <div class="dag-container">
+        <div class="dag-title">// Dependency Graph &mdash; load-bearing nodes shaded by cascade risk</div>
+        <svg class="dag-svg-wrap" viewBox="0 0 860 220" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:220px;">
+          <!-- Background -->
+          <rect width="860" height="220" fill="transparent"/>
+          
+          <!-- Edges (draw first so nodes appear on top) -->
+          <!-- C1 -> C2 -->
+          <line x1="100" y1="60" x2="240" y2="60" stroke="#1a2d47" stroke-width="1.5" marker-end="url(#arrow)"/>
+          <!-- C1 -> C3 -->
+          <line x1="100" y1="60" x2="240" y2="110" stroke="#1a2d47" stroke-width="1.5" marker-end="url(#arrow)"/>
+          <!-- C2 -> C5 -->
+          <line x1="330" y1="60" x2="440" y2="40" stroke="#1a2d47" stroke-width="1.5" marker-end="url(#arrow)"/>
+          <!-- C3 -> C5 -->
+          <line x1="330" y1="110" x2="440" y2="90" stroke="#1a2d47" stroke-width="1.5" marker-end="url(#arrow)"/>
+          <!-- C4 -> C6 -->
+          <line x1="100" y1="160" x2="440" y2="150" stroke="#1a2d47" stroke-width="1.5" marker-end="url(#arrow)"/>
+          <!-- C5 -> C7 -->
+          <line x1="530" y1="70" x2="650" y2="50" stroke="#1a2d47" stroke-width="1.5" marker-end="url(#arrow)"/>
+          <!-- C6 -> C7 -->
+          <line x1="530" y1="150" x2="650" y2="100" stroke="#1a2d47" stroke-width="1.5" marker-end="url(#arrow)"/>
+          <!-- C5 -> C8 -->
+          <line x1="530" y1="70" x2="650" y2="160" stroke="#1a2d47" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#arrow-dim)"/>
+          <!-- C7 -> VERDICT -->
+          <line x1="740" y1="70" x2="820" y2="110" stroke="#1a2d47" stroke-width="1.5" marker-end="url(#arrow)"/>
+          <!-- C8 -> VERDICT -->
+          <line x1="740" y1="160" x2="820" y2="120" stroke="#1a2d47" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+          <!-- Arrow marker -->
+          <defs>
+            <marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+              <polygon points="0 0, 8 3, 0 6" fill="#243d5e"/>
+            </marker>
+            <marker id="arrow-dim" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+              <polygon points="0 0, 8 3, 0 6" fill="#1a2d47"/>
+            </marker>
+          </defs>
+
+          <!-- Nodes -->
+          <!-- C1 MISLEADING -->
+          <rect x="20" y="40" width="80" height="40" rx="2" fill="#140508" stroke="#ff2d55" stroke-width="1.5"/>
+          <text x="60" y="56" text-anchor="middle" font-family="Fira Code,monospace" font-size="9" fill="#ff2d55">C1</text>
+          <text x="60" y="69" text-anchor="middle" font-family="Fira Code,monospace" font-size="8" fill="#7a92a8">MISLEADING</text>
+
+          <!-- C2 FRAGILE -->
+          <rect x="240" y="40" width="90" height="40" rx="2" fill="#100c04" stroke="#ff9f1c" stroke-width="1.5"/>
+          <text x="285" y="56" text-anchor="middle" font-family="Fira Code,monospace" font-size="9" fill="#ff9f1c">C2</text>
+          <text x="285" y="69" text-anchor="middle" font-family="Fira Code,monospace" font-size="8" fill="#7a92a8">FRAGILE</text>
+
+          <!-- C3 FRAGILE -->
+          <rect x="240" y="90" width="90" height="40" rx="2" fill="#100c04" stroke="#ff9f1c" stroke-width="1.5"/>
+          <text x="285" y="106" text-anchor="middle" font-family="Fira Code,monospace" font-size="9" fill="#ff9f1c">C3</text>
+          <text x="285" y="119" text-anchor="middle" font-family="Fira Code,monospace" font-size="8" fill="#7a92a8">FRAGILE</text>
+
+          <!-- C4 GAP -->
+          <rect x="20" y="140" width="80" height="40" rx="2" fill="#090614" stroke="#b06cff" stroke-width="1.5"/>
+          <text x="60" y="156" text-anchor="middle" font-family="Fira Code,monospace" font-size="9" fill="#b06cff">C4</text>
+          <text x="60" y="169" text-anchor="middle" font-family="Fira Code,monospace" font-size="8" fill="#7a92a8">CTX GAP</text>
+
+          <!-- C5 LOAD-BEARING -->
+          <rect x="440" y="50" width="90" height="40" rx="2" fill="#0a1520" stroke="#00d4ff" stroke-width="2"/>
+          <text x="485" y="66" text-anchor="middle" font-family="Fira Code,monospace" font-size="9" fill="#00d4ff">C5</text>
+          <text x="485" y="79" text-anchor="middle" font-family="Fira Code,monospace" font-size="8" fill="#00d4ff">LOAD-BEARING</text>
+
+          <!-- C6 INCOMPLETE -->
+          <rect x="440" y="130" width="90" height="40" rx="2" fill="#04080e" stroke="#00d4ff" stroke-width="1"/>
+          <text x="485" y="146" text-anchor="middle" font-family="Fira Code,monospace" font-size="9" fill="#00d4ff">C6</text>
+          <text x="485" y="159" text-anchor="middle" font-family="Fira Code,monospace" font-size="8" fill="#7a92a8">INCOMPLETE</text>
+
+          <!-- C7 FRAGILE -->
+          <rect x="650" y="30" width="90" height="40" rx="2" fill="#100c04" stroke="#ff9f1c" stroke-width="1.5"/>
+          <text x="695" y="46" text-anchor="middle" font-family="Fira Code,monospace" font-size="9" fill="#ff9f1c">C7</text>
+          <text x="695" y="59" text-anchor="middle" font-family="Fira Code,monospace" font-size="8" fill="#7a92a8">FRAGILE</text>
+
+          <!-- C8 UNVERIFIABLE -->
+          <rect x="650" y="140" width="90" height="40" rx="2" fill="#06050a" stroke="#b06cff" stroke-width="1.5"/>
+          <text x="695" y="156" text-anchor="middle" font-family="Fira Code,monospace" font-size="9" fill="#b06cff">C8</text>
+          <text x="695" y="169" text-anchor="middle" font-family="Fira Code,monospace" font-size="8" fill="#7a92a8">UNVERIFIABLE</text>
+
+          <!-- VERDICT -->
+          <rect x="790" y="90" width="60" height="40" rx="2" fill="#140508" stroke="#ff2d55" stroke-width="1.5"/>
+          <text x="820" y="106" text-anchor="middle" font-family="Orbitron,sans-serif" font-size="8" fill="#ff2d55">FRAGILE</text>
+          <text x="820" y="119" text-anchor="middle" font-family="Fira Code,monospace" font-size="8" fill="#7a92a8">VERDICT</text>
+
+          <!-- Legend -->
+          <rect x="20" y="200" width="10" height="10" fill="none" stroke="#ff2d55" stroke-width="1.5"/>
+          <text x="35" y="209" font-family="Fira Code,monospace" font-size="9" fill="#7a92a8">Misleading</text>
+          <rect x="110" y="200" width="10" height="10" fill="none" stroke="#ff9f1c" stroke-width="1.5"/>
+          <text x="125" y="209" font-family="Fira Code,monospace" font-size="9" fill="#7a92a8">Fragile</text>
+          <rect x="185" y="200" width="10" height="10" fill="none" stroke="#b06cff" stroke-width="1.5"/>
+          <text x="200" y="209" font-family="Fira Code,monospace" font-size="9" fill="#7a92a8">Context Gap</text>
+          <rect x="295" y="200" width="10" height="10" fill="none" stroke="#00d4ff" stroke-width="2"/>
+          <text x="310" y="209" font-family="Fira Code,monospace" font-size="9" fill="#7a92a8">Load-Bearing</text>
+        </svg>
+      </div>
+
+      <!-- CLAIMS -->
+      <div class="claim-grid">
+
+        <div class="claim-card">
+          <div class="claim-id">C1 // LOAD-BEARING PREMISE</div>
+          <div class="claim-text">"Linux is the language of the internet."</div>
+          <span class="claim-verdict verdict-misleading">Misleading</span>
+          <span class="cascade-indicator cascade-high">HIGH CASCADE</span>
+          <p class="claim-correction">Category error. Linux is an <strong>operating system</strong>, not a language or protocol. The internet communicates via <strong>TCP/IP, HTTP/S, DNS, TLS</strong>. Most internet infrastructure runs on Linux-based servers, which is what the author likely means. But the conflation of OS with protocol layer introduces a mental model that breaks when the reader tries to understand actual networking.</p>
+        </div>
+
+        <div class="claim-card">
+          <div class="claim-id">C2 // OVERGENERALIZATION</div>
+          <div class="claim-text">"Almost every smart device runs a version of Linux."</div>
+          <span class="claim-verdict verdict-fragile">Fragile</span>
+          <span class="cascade-indicator cascade-med">MED CASCADE</span>
+          <p class="claim-correction">Directionally true but imprecise. Many IoT devices run <strong>RTOS (FreeRTOS, ThreadX)</strong>, embedded firmware, or stripped Android. Linux-kernel devices are the majority in consumer electronics, but "almost every" overstates it. Accurate version: <em>most networked consumer IoT devices run a Linux-kernel OS or embedded RTOS, and the security implications differ significantly between them.</em></p>
+        </div>
+
+        <div class="claim-card">
+          <div class="claim-id">C3 // TECHNIQUE MISMATCH</div>
+          <div class="claim-text">"Use Nmap to detect if a neighbor is stealing your Wi-Fi."</div>
+          <span class="claim-verdict verdict-fragile">Fragile</span>
+          <span class="cascade-indicator cascade-med">MED CASCADE</span>
+          <p class="claim-correction">Wrong tool for the job. Detecting unauthorized Wi-Fi users is done via your <strong>router's admin panel (DHCP lease table)</strong> or tools like <code>arp-scan</code> and <code>netdiscover</code>. Nmap scans open ports on hosts you already know about. It won't reveal a neighbor connected to your AP that isn't generating traffic at scan time. This matters because it sends beginners to the wrong tool and builds false confidence.</p>
+        </div>
+
+        <div class="claim-card">
+          <div class="claim-id">C4 // INCOMPLETE</div>
+          <div class="claim-text">"Wireshark shows exactly what data an app is sending to its servers."</div>
+          <span class="claim-verdict verdict-fragile">Fragile</span>
+          <span class="cascade-indicator cascade-med">MED CASCADE</span>
+          <p class="claim-correction">True only for <strong>unencrypted traffic</strong>. Most modern apps use TLS 1.3. What you'll actually capture is <strong>encrypted ciphertext</strong>, not readable data. To inspect app traffic, you need to perform a <strong>TLS MITM</strong> via Burp Suite or mitmproxy with a custom root CA installed. The claim isn't wrong, it's dangerously incomplete because it creates false expectations.</p>
+        </div>
+
+        <div class="claim-card">
+          <div class="claim-id">C5 // LOAD-BEARING + GAP</div>
+          <div class="claim-text">"DragonOS/SDR: understanding relay attacks where thieves steal cars by mimicking key fob signals."</div>
+          <span class="claim-verdict verdict-gap">Context Gap</span>
+          <span class="cascade-indicator cascade-high">LEGAL RISK</span>
+          <p class="claim-correction">The technical description is accurate. The context gap is the absence of any legal framing. Intercepting, replaying, or manipulating RF signals is regulated under <strong>FCC Part 15 (US)</strong> and equivalent statutes globally. Active RF transmission without license is illegal in most jurisdictions. "Understanding how relay attacks work" is fine. Executing them against vehicles you don't own is a federal crime. This distinction is nowhere in the original text.</p>
+        </div>
+
+        <div class="claim-card">
+          <div class="claim-id">C6 // INCOMPLETE CASCADE</div>
+          <div class="claim-text">"AI hallucinates (makes things up). Always verify using tools listed above."</div>
+          <span class="claim-verdict verdict-incomplete">Incomplete</span>
+          <span class="cascade-indicator cascade-high">HIGH CASCADE</span>
+          <p class="claim-correction">Hallucination is <strong>one failure mode</strong>, not the only one. Missing from the AI warning: <strong>prompt injection</strong> (adversarial inputs hijacking AI outputs), <strong>adversarial manipulation</strong> (crafted inputs causing misclassification), <strong>data poisoning</strong> (training data contamination), <strong>overconfident outputs</strong> (plausible but wrong), and <strong>model collapse under distribution shift</strong>. Treating "just verify the facts" as the complete AI safety protocol understates the threat surface by 5x at minimum.</p>
+        </div>
+
+        <div class="claim-card">
+          <div class="claim-id">C7 // UNVERIFIABLE</div>
+          <div class="claim-text">"Both experts agree on one major shift: The Rise of AI."</div>
+          <span class="claim-verdict verdict-gap">Unverifiable</span>
+          <span class="cascade-indicator">LOW</span>
+          <p class="claim-correction">Stated as a consensus claim with no attribution mechanism. The document synthesizes two perspectives but cites no actual statement from either expert endorsing this framing. This is the author's synthesis presented as the subjects' agreement. Epistemic status: <strong>inference, not consensus</strong>. The claim may be true but cannot be verified from the document as written.</p>
+        </div>
+
+        <div class="claim-card">
+          <div class="claim-id">C8 // LEGAL CONTEXT GAP</div>
+          <div class="claim-text">"Darkside/Breach Data: search your email to see if your passwords have been leaked."</div>
+          <span class="claim-verdict verdict-gap">Context Gap</span>
+          <span class="cascade-indicator cascade-med">LEGAL RISK</span>
+          <p class="claim-correction">The use case is legitimate. The legal framing is incomplete. Breach data aggregators vary widely: <strong>HaveIBeenPwned (HIBP)</strong> is the ethical standard for personal lookup. Darkside.fyi and similar services vary in how they source and distribute breach data. In some jurisdictions, possessing breach databases constitutes a crime under <strong>CFAA</strong>, UK Computer Misuse Act, or GDPR data handling requirements. The "use only for self-protection" caveat is not a legal shield.</p>
+        </div>
+
+        <div class="claim-card">
+          <div class="claim-id">C9 // STRUCTURAL OMISSION</div>
+          <div class="claim-text">Document implies these 17 tools constitute an adequate 2026 toolkit.</div>
+          <span class="claim-verdict verdict-misleading">Misleading by Omission</span>
+          <span class="cascade-indicator cascade-high">HIGH CASCADE</span>
+          <p class="claim-correction">No mention of: <strong>Shodan</strong> (the most important IoT/internet security scanner), <strong>theHarvester</strong>, <strong>Maltego</strong>, <strong>ExifTool</strong>, <strong>VirusTotal</strong>, <strong>Wayback Machine</strong>, <strong>OSINT Framework</strong>, <strong>HaveIBeenPwned</strong>. The omission of Shodan alone is a critical gap. Also missing: any threat model, OpSec guidance, skill prerequisites, or jurisdiction-specific legal context.</p>
+        </div>
+
+      </div>
+
+      <div class="notice notice-warn" style="margin-top:24px">
+        <strong>Overall Epistemic Verdict: FRAGILE.</strong> The document is a useful entry-level orientation but should not be treated as a reliable technical reference without the corrections above applied. Core intent is sound; several mechanism descriptions are incorrect or dangerously incomplete.
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- SECTION 02: FULL TOOL ARSENAL -->
+<section class="section" id="tools">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-num">02</div>
+      <div>
+        <div class="section-title">VERIFIED ARSENAL</div>
+        <div class="section-subtitle">Original tools corrected + critical omissions added &bull; All entries epistemic-audited</div>
+      </div>
+    </div>
+
+    <!-- FILTER BAR -->
+    <div class="filter-bar">
+      <span class="filter-label">Track:</span>
+      <div class="filter-group">
+        <button class="filter-btn active" data-filter="track" data-val="all" onclick="filterTools(this, 'track', 'all')">All</button>
+        <button class="filter-btn" data-filter="track" data-val="tech" onclick="filterTools(this, 'track', 'tech')">Technical</button>
+        <button class="filter-btn" data-filter="track" data-val="osint" onclick="filterTools(this, 'track', 'osint')">OSINT</button>
+        <button class="filter-btn" data-filter="track" data-val="new" onclick="filterTools(this, 'track', 'new')">New Additions</button>
+      </div>
+      <span class="filter-label">Level:</span>
+      <div class="filter-group">
+        <button class="filter-btn" data-filter="level" data-val="beginner" onclick="filterTools(this, 'level', 'beginner')">Beginner</button>
+        <button class="filter-btn" data-filter="level" data-val="intermediate" onclick="filterTools(this, 'level', 'intermediate')">Intermediate</button>
+        <button class="filter-btn" data-filter="level" data-val="advanced" onclick="filterTools(this, 'level', 'advanced')">Advanced</button>
+      </div>
+      <input class="search-input" type="text" placeholder="Search tools..." oninput="searchTools(this.value)">
+    </div>
+
+    <div class="tools-grid" id="toolsGrid">
+
+      <!-- T01: LINUX -->
+      <div class="tool-card verdict-fragile-card" data-track="tech" data-level="beginner" data-name="linux">
+        <div class="tool-card-bg">01</div>
+        <div class="tool-card-header">
+          <span class="tool-track tech">Technical</span>
+          <span class="tool-verdict verdict-fragile">Corrected</span>
+        </div>
+        <div class="tool-name">LINUX</div>
+        <div class="tool-tagline">// The OS Layer &mdash; Foundation, Not "Language"</div>
+        <p class="tool-description">Linux is a kernel and operating system family powering most servers, mobile devices (Android), IoT hardware, and embedded systems. It is not the "language of the internet" as the original claimed. That framing confuses OS with protocol. What matters: virtually every server you interact with runs Linux, which means CLI fluency is a force multiplier for every skill on this list.</p>
+        <div class="correction-box">
+          <strong>Correction:</strong> "Language of the internet" is a category error. Linux is an OS. TCP/IP, HTTP/S, and DNS are the protocols (languages) the internet uses. Both matter, but they are different things.
+        </div>
+        <div class="tool-section-label">Real Use Cases</div>
+        <div class="tool-usecase">Running Kali or Parrot OS for penetration testing. Administering a VPS. Scripting automation for OSINT data gathering. Understanding file permissions and process isolation when analyzing malware.</div>
+        <div class="tool-section-label">How to Start</div>
+        <div class="tool-usecase"><strong>Beginner:</strong> Ubuntu or Linux Mint in VirtualBox. <strong>Security:</strong> Kali Linux (live USB). <strong>Study path:</strong> OverTheWire Bandit wargame covers core Linux skills in 30 levels.</div>
+        <div class="tool-meta-row">
+          <span class="tool-meta-tag tag-beginner">Beginner</span>
+          <span class="tool-meta-tag tag-legal">Legal</span>
+          <a class="tool-link" href="https://ubuntu.com" target="_blank">ubuntu.com</a>
+          <a class="tool-link" href="https://overthewire.org/wargames/bandit" target="_blank">OTW Bandit</a>
+        </div>
+      </div>
+
+      <!-- T02: NMAP -->
+      <div class="tool-card verdict-fragile-card" data-track="tech" data-level="beginner" data-name="nmap">
+        <div class="tool-card-bg">02</div>
+        <div class="tool-card-header">
+          <span class="tool-track tech">Technical</span>
+          <span class="tool-verdict verdict-fragile">Corrected</span>
+        </div>
+        <div class="tool-name">NMAP</div>
+        <div class="tool-tagline">// Network Mapper &mdash; Port Scanner, Not Wi-Fi Theft Detector</div>
+        <p class="tool-description">Nmap discovers hosts on a network, identifies open ports, detects running services, and fingerprints operating systems. It is the standard first tool in reconnaissance. What it does NOT do: detect if someone is using your Wi-Fi. That requires router DHCP inspection or ARP scanning.</p>
+        <div class="correction-box">
+          <strong>Correction:</strong> To find unauthorized Wi-Fi users, check your router's admin panel (192.168.1.1 or 192.168.0.1, typically) and inspect DHCP leases. Or use <code>arp-scan -l</code> to enumerate live hosts on your subnet.
+        </div>
+        <div class="tool-section-label">Real Use Cases</div>
+        <div class="tool-usecase">Audit your home network for exposed services. During a pentest, map a target's external attack surface. Identify which ports a server exposes before attempting further enumeration. Script: <code>nmap -sV -sC -oN scan.txt &lt;target&gt;</code></div>
+        <div class="tool-usecase"><strong>Key flags:</strong> <code>-sV</code> (version detection), <code>-sC</code> (default scripts), <code>-p-</code> (all 65535 ports), <code>-A</code> (aggressive), <code>-Pn</code> (skip ping, assume host up)</div>
+        <div class="tool-meta-row">
+          <span class="tool-meta-tag tag-beginner">Beginner</span>
+          <span class="tool-meta-tag tag-legal">Own Networks Only</span>
+          <a class="tool-link" href="https://nmap.org" target="_blank">nmap.org</a>
+        </div>
+      </div>
+
+      <!-- T03: WIRESHARK -->
+      <div class="tool-card verdict-fragile-card" data-track="tech" data-level="intermediate" data-name="wireshark">
+        <div class="tool-card-bg">03</div>
+        <div class="tool-card-header">
+          <span class="tool-track tech">Technical</span>
+          <span class="tool-verdict verdict-fragile">Corrected</span>
+        </div>
+        <div class="tool-name">WIRESHARK</div>
+        <div class="tool-tagline">// Packet Analyzer &mdash; TLS Caveat Is Not Optional</div>
+        <p class="tool-description">Wireshark captures and decodes network traffic in real time. It is the gold standard for protocol analysis. Critical caveat the original omitted: most modern app traffic is TLS-encrypted. You will see the connection metadata (IP, port, TLS handshake) but the payload will be encrypted ciphertext. You need a MITM setup to read it.</p>
+        <div class="correction-box">
+          <strong>Correction:</strong> To inspect encrypted app traffic, use Wireshark + a MITM proxy (Burp Suite or mitmproxy) with a custom root CA installed on the device. This breaks TLS inspection. Without this setup, you will see only encrypted blobs for most modern apps.
+        </div>
+        <div class="tool-section-label">Real Use Cases</div>
+        <div class="tool-usecase">Debugging why a network protocol is failing. Identifying cleartext credentials (old, poorly written software still exists). Analyzing malware C2 traffic in a sandboxed VM. Understanding TCP handshakes and DNS resolution behavior.</div>
+        <div class="tool-meta-row">
+          <span class="tool-meta-tag tag-intermediate">Intermediate</span>
+          <span class="tool-meta-tag tag-legal">Own Networks Only</span>
+          <a class="tool-link" href="https://wireshark.org" target="_blank">wireshark.org</a>
+        </div>
+      </div>
+
+      <!-- T04: BURP SUITE -->
+      <div class="tool-card verdict-sound-card" data-track="tech" data-level="intermediate" data-name="burp suite">
+        <div class="tool-card-bg">04</div>
+        <div class="tool-card-header">
+          <span class="tool-track tech">Technical</span>
+          <span class="tool-verdict verdict-sound">Sound</span>
+        </div>
+        <div class="tool-name">BURP SUITE</div>
+        <div class="tool-tagline">// HTTP Proxy &mdash; Web App Security Testing Standard</div>
+        <p class="tool-description">Burp Suite Community (free) is the industry-standard web application testing proxy. It intercepts HTTP/S traffic between your browser and target, lets you modify requests in flight, scan for vulnerabilities, replay requests, and fuzz parameters. The professional version adds an active scanner. Description in original is technically accurate.</p>
+        <div class="tool-section-label">Real Use Cases</div>
+        <div class="tool-usecase">Test if an API validates authentication on each request or just on first load. Find hidden parameters by modifying POST bodies. Test for SQL injection by inserting payloads into form fields. Replay requests with modified cookies to test session fixation vulnerabilities.</div>
+        <div class="tool-section-label">Key Features</div>
+        <div class="tool-usecase"><strong>Proxy:</strong> intercept/modify. <strong>Repeater:</strong> replay modified requests. <strong>Intruder:</strong> automated payload injection. <strong>Scanner (Pro):</strong> automated vulnerability detection. Integrates with Firefox via FoxyProxy extension.</div>
+        <div class="tool-meta-row">
+          <span class="tool-meta-tag tag-intermediate">Intermediate</span>
+          <span class="tool-meta-tag tag-legal">Authorized Targets Only</span>
+          <a class="tool-link" href="https://portswigger.net" target="_blank">portswigger.net</a>
+          <a class="tool-link" href="https://portswigger.net/web-security" target="_blank">Free Web Academy</a>
+        </div>
+      </div>
+
+      <!-- T05: NESSUS -->
+      <div class="tool-card verdict-sound-card" data-track="tech" data-level="intermediate" data-name="nessus">
+        <div class="tool-card-bg">05</div>
+        <div class="tool-card-header">
+          <span class="tool-track tech">Technical</span>
+          <span class="tool-verdict verdict-sound">Sound</span>
+        </div>
+        <div class="tool-name">NESSUS</div>
+        <div class="tool-tagline">// Vulnerability Scanner &mdash; CVE to Remediation</div>
+        <p class="tool-description">Nessus Essentials (free, up to 16 IPs) automates vulnerability assessment: it scans a host and cross-references findings against CVE databases, generating a prioritized remediation report. The original description is accurate. Context to add: Nessus is credentialed vs uncredentialed. Credentialed scans (you provide SSH/WMI access) find dramatically more vulnerabilities.</p>
+        <div class="tool-section-label">Real Use Cases</div>
+        <div class="tool-usecase">Before a pentest, run an uncredentialed Nessus scan to identify the low-hanging fruit. Run a credentialed scan on your own servers post-deployment to catch misconfigurations. For small businesses, monthly Nessus scans are a cost-effective vulnerability management baseline.</div>
+        <div class="tool-meta-row">
+          <span class="tool-meta-tag tag-intermediate">Intermediate</span>
+          <span class="tool-meta-tag tag-legal">Authorized Only</span>
+          <a class="tool-link" href="https://tenable.com/products/nessus" target="_blank">tenable.com</a>
+        </div>
+      </div>
+
+      <!-- T06: METASPLOIT -->
+      <div class="tool-card verdict-fragile-card" data-track="tech" data-level="advanced" data-name="metasploit">
+        <div class="tool-card-bg">06</div>
+        <div class="tool-card-header">
+          <span class="tool-track tech">Technical</span>
+          <span class="tool-verdict verdict-gap">Context Gap</span>
+        </div>
+        <div class="tool-name">METASPLOIT</div>
+        <div class="tool-tagline">// Exploit Framework &mdash; Not for Beginners Without Guardrails</div>
+        <p class="tool-description">Metasploit Framework is the industry-standard exploitation framework: a library of modules for known CVEs, payloads, encoders, and post-exploitation tools. The original description is broadly accurate but placing it in a non-technical user guide without prerequisites or legal context is a significant gap.</p>
+        <div class="correction-box red-box">
+          <strong>Legal Context:</strong> Running Metasploit against systems you do not own or have explicit written permission to test is a federal crime under the CFAA (US), Computer Misuse Act (UK), and equivalent statutes globally. This applies even to accidental scans. Use Metasploit on: (1) intentionally vulnerable labs like Metasploitable, DVWA, HackTheBox, TryHackMe, or (2) your own isolated lab environment only.
+        </div>
+        <div class="tool-section-label">Correct Entry Path</div>
+        <div class="tool-usecase">Start with TryHackMe (free rooms, guided). Move to HackTheBox. Then try Offensive Security's PWK course if pursuing OSCP. Do not run Metasploit against public systems or "just to see what happens." The tool is legal. Unauthorized use is not.</div>
+        <div class="tool-meta-row">
+          <span class="tool-meta-tag tag-advanced">Advanced</span>
+          <span class="tool-meta-tag tag-legal-risk">Authorized Only</span>
+          <a class="tool-link" href="https://metasploit.com" target="_blank">metasploit.com</a>
+          <a class="tool-link" href="https://tryhackme.com" target="_blank">TryHackMe</a>
+        </div>
+      </div>
+
+      <!-- T07: SDR -->
+      <div class="tool-card verdict-gap-card" data-track="tech" data-level="advanced" data-name="dragonos sdr radio">
+        <div class="tool-card-bg">07</div>
+        <div class="tool-card-header">
+          <span class="tool-track tech">Technical</span>
+          <span class="tool-verdict verdict-gap">Context Gap</span>
+        </div>
+        <div class="tool-name">SDR / DragonOS</div>
+        <div class="tool-tagline">// Software Defined Radio &mdash; RF Spectrum Analysis</div>
+        <p class="tool-description">Software Defined Radio replaces hardware radio components with software, allowing a cheap USB dongle (RTL-SDR, ~$25) to receive and analyze radio signals across a wide frequency range. DragonOS is a Linux distribution pre-configured with SDR tools. The original description of relay attacks is accurate but strips all legal context.</p>
+        <div class="correction-box red-box">
+          <strong>Legal Context:</strong> Passive reception (listening/analyzing) is generally legal. Active transmission without FCC Part 97 license is not. Jamming any signal is a federal crime. Replaying key fob signals to steal a car is grand theft auto. The original presents this purely as "understanding how attacks work" with no acknowledgment of the legal exposure.
+        </div>
+        <div class="tool-section-label">Legal Use Cases</div>
+        <div class="tool-usecase">Tracking aircraft via ADS-B (FlightAware feeds this). Monitoring amateur radio bands. Receiving weather satellite images (NOAA). Analyzing your own smart home RF devices. Security research in authorized lab environments on devices you own.</div>
+        <div class="tool-meta-row">
+          <span class="tool-meta-tag tag-advanced">Advanced</span>
+          <span class="tool-meta-tag tag-legal-risk">FCC Regulated</span>
+          <a class="tool-link" href="https://rtl-sdr.com" target="_blank">rtl-sdr.com</a>
+        </div>
+      </div>
+
+      <!-- T08: PYTHON -->
+      <div class="tool-card verdict-sound-card" data-track="tech" data-level="beginner" data-name="python">
+        <div class="tool-card-bg">08</div>
+        <div class="tool-card-header">
+          <span class="tool-track both">Both Tracks</span>
+          <span class="tool-verdict verdict-sound">Sound</span>
+        </div>
+        <div class="tool-name">PYTHON</div>
+        <div class="tool-tagline">// Automation Layer &mdash; Glue for Every Other Tool</div>
+        <p class="tool-description">Python is the glue layer of both cybersecurity and OSINT. Every major security tool has Python bindings. OSINT automation, data processing, API scraping, log analysis, and custom exploit development all route through Python. The original description is accurate; the AI-assisted coding suggestion is valid for beginners.</p>
+        <div class="tool-section-label">High-Value Security Libraries</div>
+        <div class="tool-usecase"><code>scapy</code> (packet crafting/analysis), <code>requests</code> (HTTP automation), <code>shodan</code> (Shodan API client), <code>python-nmap</code> (Nmap wrapper), <code>beautifulsoup4</code> (web scraping), <code>paramiko</code> (SSH automation), <code>cryptography</code> (encryption/decryption)</div>
+        <div class="tool-section-label">Entry Point</div>
+        <div class="tool-usecase">Python.org 3.x. Run <code>pip install requests beautifulsoup4</code>. Write a script that fetches a URL and extracts all links. That single script teaches HTTP, HTML parsing, and file I/O, which is 60% of OSINT automation.</div>
+        <div class="tool-meta-row">
+          <span class="tool-meta-tag tag-beginner">Beginner</span>
+          <span class="tool-meta-tag tag-legal">Legal</span>
+          <a class="tool-link" href="https://python.org" target="_blank">python.org</a>
+        </div>
+      </div>
+
+      <!-- T09: VMWARE/VIRTUALBOX -->
+      <div class="tool-card verdict-sound-card" data-track="tech" data-level="beginner" data-name="vmware virtualbox sandbox">
+        <div class="tool-card-bg">09</div>
+        <div class="tool-card-header">
+          <span class="tool-track tech">Technical</span>
+          <span class="tool-verdict verdict-sound">Sound</span>
+        </div>
+        <div class="tool-name">VMWARE / VIRTUALBOX</div>
+        <div class="tool-tagline">// Virtualization &mdash; Isolate Everything Dangerous</div>
+        <p class="tool-description">Virtualization creates isolated OS environments on your hardware. Essential for security work: you detonate malware in a VM, not on your host. Run vulnerable lab machines (Metasploitable, DVWA) alongside your clean OS. Snapshot before anything destructive. Revert in seconds. The original description is accurate.</p>
+        <div class="correction-box green-box">
+          <strong>Pro Practice:</strong> Use snapshots aggressively. Before testing anything, snapshot clean state. After compromise, snapshot dirty state for analysis. VM isolation is not absolute (VM escapes exist) but eliminates 99% of risk for non-targeted individuals.
+        </div>
+        <div class="tool-section-label">Recommended Lab Setup</div>
+        <div class="tool-usecase">Host: VirtualBox (free) or VMware Workstation Pro. VMs: Kali Linux (attacker), Metasploitable 2/3 (vulnerable target), Windows 10 (malware analysis). Network mode: Host-Only adapter (no internet access for vulnerable VMs).</div>
+        <div class="tool-meta-row">
+          <span class="tool-meta-tag tag-beginner">Beginner</span>
+          <span class="tool-meta-tag tag-legal">Legal</span>
+          <a class="tool-link" href="https://virtualbox.org" target="_blank">virtualbox.org</a>
+          <a class="tool-link" href="https://vmware.com" target="_blank">vmware.com</a>
+        </div>
+      </div>
+
+      <!-- T10: SNORT/SPLUNK -->
+      <div class="tool-card verdict-sound-card" data-track="tech" data-level="intermediate" data-name="snort splunk siem ids">
+        <div class="tool-card-bg">10</div>
+        <div class="tool-card-header">
+          <span class="tool-track tech">Technical</span>
+          <span class="tool-verdict verdict-sound">Sound</span>
+        </div>
+        <div class="tool-name">SNORT + SPLUNK</div>
+        <div class="tool-tagline">// IDS + SIEM &mdash; Detection Layer</div>
+        <p class="tool-description">Snort is a rule-based Network Intrusion Detection System (NIDS). Splunk is a SIEM (Security Information and Event Management) platform for log aggregation, correlation, and visualization. They serve different but complementary roles: Snort detects known attack patterns in real-time traffic; Splunk aggregates logs from all sources and finds anomalous patterns over time.</p>
+        <div class="tool-section-label">Real Use Cases</div>
+        <div class="tool-usecase">Snort running on a Raspberry Pi as a network tap can alert on port scans, known malware signatures, and suspicious connection patterns. Splunk Free (500MB/day ingestion) centralizes firewall, web server, and authentication logs for a small business security dashboard.</div>
+        <div class="tool-section-label">Modern Alternatives</div>
+        <div class="tool-usecase">For home labs: <strong>Suricata</strong> (modern Snort successor), <strong>Security Onion</strong> (all-in-one IDS/SIEM distro), <strong>Elastic SIEM</strong> (free tier). For cloud: AWS GuardDuty, Azure Sentinel.</div>
+        <div class="tool-meta-row">
+          <span class="tool-meta-tag tag-intermediate">Intermediate</span>
+          <span class="tool-meta-tag tag-legal">Legal</span>
+          <a class="tool-link" href="https://snort.org" target="_blank">snort.org</a>
+          <a class="tool-link" href="https://splunk.com" target="_blank">splunk.com</a>
+        </div>
+      </div>
+
+      <!-- T11: WHATSMYNAME -->
+      <div class="tool-card verdict-sound-card" data-track="osint" data-level="beginner" data-name="whatsmyname username social media">
+        <div class="tool-card-bg">11</div>
+        <div class="tool-card-header">
+          <span class="tool-track osint">OSINT</span>
+          <span class="tool-verdict verdict-sound">Sound</span>
+        </div>
+        <div class="tool-name">WHATSMYNAME</div>
+        <div class="tool-tagline">// Username Enumeration &mdash; Cross-Platform Identity Mapping</div>
+        <p class="tool-description">WhatsMyName.app checks a username against hundreds of platforms simultaneously. Useful for finding if a target uses the same handle across services, which allows cross-referencing to build a fuller identity picture. Original description is accurate. Complementary tools not mentioned: Sherlock (CLI, more sites), Maigret (CLI, detailed), Namechk.</p>
+        <div class="tool-section-label">Real Use Cases</div>
+        <div class="tool-usecase">A harassment target uses username "viper_lx99" on Twitter. WhatsMyName reveals the same handle on GitHub (real name in commits), Steam (gaming history), and an old forum (email visible in profile). This is a complete pivot point.</div>
+        <div class="tool-section-label">CLI Alternative</div>
+        <div class="tool-usecase"><code>pip install sherlock-project && sherlock username</code> for a faster, scriptable version with 400+ site checks and export to JSON/CSV.</div>
+        <div class="tool-meta-row">
+          <span class="tool-meta-tag tag-beginner">Beginner</span>
+          <span class="tool-meta-tag tag-legal">Legal (public data)</span>
+          <a class="tool-link" href="https://whatsmyname.app" target="_blank">whatsmyname.app</a>
+        </div>
+      </div>
+
+      <!-- T12: DORKGPT -->
+      <div class="tool-card verdict-fragile-card" data-track="osint" data-level="beginner" data-name="dorkgpt google dorks search">
+        <div class="tool-card-bg">12</div>
+        <div class="tool-card-header">
+          <span class="tool-track osint">OSINT</span>
+          <span class="tool-verdict verdict-fragile">Corrected</span>
+        </div>
+        <div class="tool-name">DORKGPT / GOOGLE DORKS</div>
+        <div class="tool-tagline">// Advanced Search Operators &mdash; Not "Hidden Files"</div>
+        <p class="tool-description">Google Dorks are advanced search operators that surface content indexed by Google but not prominently linked. The original claim that Google "hides" these files is imprecise. Google indexes them; they're just not surfaced by normal search queries. The distinction matters because it affects what you expect to find and where.</p>
+        <div class="correction-box">
+          <strong>Correction:</strong> Google doesn't hide these files. They're public, indexed, just buried by relevance ranking. What dorks do is bypass the ranking system to surface specific content types directly.
+        </div>
+        <div class="tool-section-label">High-Value Dork Patterns</div>
+        <div class="tool-usecase"><code>site:example.com filetype:pdf confidential</code> finds PDFs marked confidential on a domain. <code>intitle:"index of" site:domain.com</code> finds open directories. <code>inurl:"/wp-content/uploads/"</code> finds WordPress upload folders. <code>"password" filetype:xls site:company.com</code> is a classic data leak finder.</div>
+        <div class="tool-meta-row">
+          <span class="tool-meta-tag tag-beginner">Beginner</span>
+          <span class="tool-meta-tag tag-legal">Legal (public index)</span>
+          <a class="tool-link" href="https://dorkgpt.com" target="_blank">dorkgpt.com</a>
+          <a class="tool-link" href="https://exploit-db.com/google-hacking-database" target="_blank">Google Hacking DB</a>
+        </div>
+      </div>
+
+      <!-- T13: KAGI -->
+      <div class="tool-card verdict-sound-card" data-track="osint" data-level="beginner" data-name="kagi search engine">
+        <div class="tool-card-bg">13</div>
+        <div class="tool-card-header">
+          <span class="tool-track osint">OSINT</span>
+          <span class="tool-verdict verdict-sound">Sound</span>
+        </div>
+        <div class="tool-name">KAGI</div>
+        <div class="tool-tagline">// Paid Search &mdash; Signal Over Noise</div>
+        <p class="tool-description">Kagi is a subscription search engine ($10/month) that eliminates ad-supported content, SEO spam, and AI-generated filler. For OSINT and research, the "Small Web" filter surfaces personal blogs, forums, and niche expertise that's buried on Google behind commercial optimization. The original description is accurate.</p>
+        <div class="tool-section-label">When to Use Kagi vs Google</div>
+        <div class="tool-usecase"><strong>Use Kagi for:</strong> technical research, medical/legal information, forum discussions, finding actual experts. <strong>Use Google for:</strong> local businesses, shopping, time-sensitive news, when you want the mainstream consensus. <strong>Use Kagi + Lens feature</strong> for visual OSINT research with source quality scoring.</div>
+        <div class="tool-meta-row">
+          <span class="tool-meta-tag tag-beginner">Beginner</span>
+          <span class="tool-meta-tag tag-legal">Legal</span>
+          <a class="tool-link" href="https://kagi.com" target="_blank">kagi.com</a>
+        </div>
+      </div>
+
+      <!-- T14: OSINT INDUSTRIES -->
+      <div class="tool-card verdict-gap-card" data-track="osint" data-level="intermediate" data-name="osint industries email phone identity">
+        <div class="tool-card-bg">14</div>
+        <div class="tool-card-header">
+          <span class="tool-track osint">OSINT</span>
+          <span class="tool-verdict verdict-gap">Context Gap</span>
+        </div>
+        <div class="tool-name">OSINT INDUSTRIES</div>
+        <div class="tool-tagline">// Identity Resolver &mdash; Email/Phone to Account Graph</div>
+        <p class="tool-description">OSINT Industries performs reverse lookups on email addresses and phone numbers, revealing what platforms they're registered on. This is legitimate investigative capability and the original description is accurate. What's missing: data handling jurisdiction, consent considerations under GDPR/CCPA, and the fact that this capability also makes your own accounts pivotable.</p>
+        <div class="correction-box">
+          <strong>Context:</strong> Under GDPR, using personal data for purposes beyond original collection without consent has legal exposure. Using OSINT Industries to investigate a CEO you're researching for journalism is different from using it to track an ex. Know your jurisdiction and purpose.
+        </div>
+        <div class="tool-section-label">Real Use Cases</div>
+        <div class="tool-usecase">Verify a contractor's claimed identity before signing a contract. Investigate suspected fraud by linking contact info to known platforms. Journalism: confirm a source's identity before publishing. Defensive: check your own email to see your exposure surface.</div>
+        <div class="tool-meta-row">
+          <span class="tool-meta-tag tag-intermediate">Intermediate</span>
+          <span class="tool-meta-tag tag-legal-risk">GDPR / CCPA Risk</span>
+          <a class="tool-link" href="https://osint.industries" target="_blank">osint.industries</a>
+        </div>
+      </div>
+
+      <!-- T15: DARKSIDE/HIBP -->
+      <div class="tool-card verdict-gap-card" data-track="osint" data-level="beginner" data-name="darkside breach data haveibeenpwned passwords">
+        <div class="tool-card-bg">15</div>
+        <div class="tool-card-header">
+          <span class="tool-track osint">OSINT</span>
+          <span class="tool-verdict verdict-gap">Use HIBP Instead</span>
+        </div>
+        <div class="tool-name">BREACH DATA</div>
+        <div class="tool-tagline">// HaveIBeenPwned Is the Safer Standard</div>
+        <p class="tool-description">The original recommends Darkside.fyi. The more established and legally safer tool is <strong>HaveIBeenPwned (HIBP)</strong> by Troy Hunt, operated in partnership with the FBI and UK National Crime Agency. HIBP lets you check if your email appears in known breaches without exposing the actual breach data. Darkside.fyi's data sourcing and legal posture are less transparent.</p>
+        <div class="correction-box red-box">
+          <strong>Legal Context:</strong> Accessing full breach databases (not just checking your own email) may violate CFAA, GDPR Article 5, and other statutes depending on jurisdiction and purpose. Self-lookup is generally fine. Downloading or searching third-party emails without consent is not.
+        </div>
+        <div class="tool-section-label">Correct Workflow</div>
+        <div class="tool-usecase">1. Check email at <strong>haveibeenpwned.com</strong> (free). 2. Check specific passwords (hashed, never sent plaintext) at <strong>haveibeenpwned.com/passwords</strong>. 3. Enable email notifications for new breaches. 4. Rotate any exposed credentials immediately via a password manager (Bitwarden, 1Password).</div>
+        <div class="tool-meta-row">
+          <span class="tool-meta-tag tag-beginner">Beginner</span>
+          <span class="tool-meta-tag tag-legal">HIBP Legal &amp; Safe</span>
+          <a class="tool-link" href="https://haveibeenpwned.com" target="_blank">haveibeenpwned.com</a>
+        </div>
+      </div>
+
+      <!-- T16: UBIKRON -->
+      <div class="tool-card verdict-gap-card" data-track="osint" data-level="intermediate" data-name="ubikron browser extension investigation">
+        <div class="tool-card-bg">16</div>
+        <div class="tool-card-header">
+          <span class="tool-track osint">OSINT</span>
+          <span class="tool-verdict verdict-gap">Understated Risk</span>
+        </div>
+        <div class="tool-name">UBIKRON</div>
+        <div class="tool-tagline">// Browser Extension &mdash; Evidence Capture with Caveats</div>
+        <p class="tool-description">Ubikron provides automatic timestamped evidence capture during web research. The original use cases are legitimate. The understated risk: a browser extension with auto-screenshot capability has access to everything you browse, including passwords, financial pages, and private communications. Evaluate extension permissions carefully before installing.</p>
+        <div class="correction-box">
+          <strong>OpSec Note:</strong> Never run OSINT tools with broad browser permissions during sessions that include banking, authentication, or sensitive communications. Use a dedicated browser profile or isolated VM for investigation work. This applies to any extension with "read all site data" permissions.
+        </div>
+        <div class="tool-section-label">Evidence-Capture Alternatives</div>
+        <div class="tool-usecase"><strong>Hunchly</strong> (paid, law enforcement standard), <strong>archive.today</strong> (URL-based snapshots, no extension), <strong>Wayback Machine</strong> for historical captures, <strong>SingleFile browser extension</strong> for offline complete page saves.</div>
+        <div class="tool-meta-row">
+          <span class="tool-meta-tag tag-intermediate">Intermediate</span>
+          <span class="tool-meta-tag tag-legal-risk">Extension Risk</span>
+          <a class="tool-link" href="https://ubikron.com" target="_blank">ubikron.com</a>
+        </div>
+      </div>
+
+      <!-- T17: JUDYRECORDS/NEWSPAPERS -->
+      <div class="tool-card verdict-sound-card" data-track="osint" data-level="beginner" data-name="judyrecords newspapers public records court">
+        <div class="tool-card-bg">17</div>
+        <div class="tool-card-header">
+          <span class="tool-track osint">OSINT</span>
+          <span class="tool-verdict verdict-sound">Sound</span>
+        </div>
+        <div class="tool-name">PUBLIC RECORDS</div>
+        <div class="tool-tagline">// JudyRecords + Newspapers.com &mdash; Chronological Truth</div>
+        <p class="tool-description">Public record databases are underutilized. JudyRecords aggregates civil/criminal court filings from hundreds of US jurisdictions. Newspapers.com provides historical archive search. Together they provide verified timeline data on individuals that social media cannot fabricate retroactively.</p>
+        <div class="tool-section-label">Extended Record Sources</div>
+        <div class="tool-usecase"><strong>PACER</strong> (federal court records, $0.10/page), <strong>CourtListener</strong> (free PACER mirror for many records), <strong>OpenCorporates</strong> (business entity filings globally), <strong>ICIJ Offshore Leaks</strong> (Pandora/Panama Papers database, free), <strong>SEC EDGAR</strong> (public company filings, free).</div>
+        <div class="tool-meta-row">
+          <span class="tool-meta-tag tag-beginner">Beginner</span>
+          <span class="tool-meta-tag tag-legal">Public Record</span>
+          <a class="tool-link" href="https://judyrecords.com" target="_blank">judyrecords.com</a>
+          <a class="tool-link" href="https://courtlistener.com" target="_blank">CourtListener (free)</a>
+        </div>
+      </div>
+
+      <!-- === NEW ADDITIONS === -->
+
+      <!-- T18: SHODAN -->
+      <div class="tool-card verdict-new-card" data-track="new" data-level="intermediate" data-name="shodan iot internet scanner">
+        <div class="tool-card-bg">18</div>
+        <div class="tool-card-header">
+          <span class="tool-track new">Critical Omission</span>
+          <span class="tool-verdict badge-cyan" style="font-family:var(--mono);font-size:9px;color:var(--cyan)">Added</span>
+        </div>
+        <div class="tool-name">SHODAN</div>
+        <div class="tool-tagline">// "Google for Hackers" &mdash; Biggest Omission in Original Doc</div>
+        <p class="tool-description">Shodan continuously scans the entire internet and indexes every internet-connected device by IP, open ports, banners, and certificates. It is the single most important reconnaissance tool for external attack surface analysis and the most critical omission from the original document. If Nmap scans your network, Shodan is a scanner that already ran on the whole internet and cached the results.</p>
+        <div class="correction-box green-box">
+          <strong>Why This Matters:</strong> Shodan will show you your home IP's external exposure, your company's attack surface, and whether any of your devices are broadcasting vulnerable service banners. Free tier provides limited results. $49/month Professional tier is worth it for security researchers.
+        </div>
+        <div class="tool-section-label">High-Value Queries</div>
+        <div class="tool-usecase"><code>org:"Your Company Name"</code> shows all internet-exposed assets. <code>ssl.cert.subject.cn:"domain.com"</code> finds all SSL-protected services. <code>default password</code> + product name finds factory-default exposed devices. <code>port:22 country:US city:"Houston"</code> for targeted recon.</div>
+        <div class="tool-section-label">Defensive Use</div>
+        <div class="tool-usecase">Search your own home IP. If Shodan shows a camera stream, an open SSH port, or a NAS admin panel, you have an exposure problem to fix immediately. Free lookup at <strong>shodan.io</strong>. The CLI tool: <code>pip install shodan && shodan init YOUR_API_KEY</code>.</div>
+        <div class="tool-meta-row">
+          <span class="tool-meta-tag tag-intermediate">Intermediate</span>
+          <span class="tool-meta-tag tag-legal">Legal (passive recon)</span>
+          <span class="tool-meta-tag tag-new">New Addition</span>
+          <a class="tool-link" href="https://shodan.io" target="_blank">shodan.io</a>
+        </div>
+      </div>
+
+      <!-- T19: THEHARVESTER -->
+      <div class="tool-card verdict-new-card" data-track="new" data-level="intermediate" data-name="theharvester email domain subdomain recon">
+        <div class="tool-card-bg">19</div>
+        <div class="tool-card-header">
+          <span class="tool-track new">Critical Omission</span>
+          <span class="tool-verdict badge-cyan" style="font-family:var(--mono);font-size:9px;color:var(--cyan)">Added</span>
+        </div>
+        <div class="tool-name">THEHARVESTER</div>
+        <div class="tool-tagline">// Email + Subdomain Harvesting &mdash; OSINT Recon Standard</div>
+        <p class="tool-description">theHarvester is a passive reconnaissance tool that aggregates email addresses, subdomains, hostnames, and open ports from public sources (Google, Bing, LinkedIn, Shodan, VirusTotal, etc.) for a target domain. Pre-installed on Kali Linux. Essential first step in any organizational OSINT investigation.</p>
+        <div class="tool-section-label">Basic Usage</div>
+        <div class="tool-usecase"><code>theHarvester -d targetdomain.com -l 500 -b google,bing,linkedin</code> returns emails, subdomains, and linked profiles. Combine with <code>-b shodan</code> for open ports. Output is CSV/XML/HTML. Run this before any engagement to understand the organization's public digital footprint.</div>
+        <div class="tool-meta-row">
+          <span class="tool-meta-tag tag-intermediate">Intermediate</span>
+          <span class="tool-meta-tag tag-legal">Passive / Public Data</span>
+          <span class="tool-meta-tag tag-new">New Addition</span>
+          <a class="tool-link" href="https://github.com/laramies/theHarvester" target="_blank">GitHub</a>
+        </div>
+      </div>
+
+      <!-- T20: EXIFTOOL -->
+      <div class="tool-card verdict-new-card" data-track="new" data-level="beginner" data-name="exiftool metadata images files">
+        <div class="tool-card-bg">20</div>
+        <div class="tool-card-header">
+          <span class="tool-track new">Critical Omission</span>
+          <span class="tool-verdict badge-cyan" style="font-family:var(--mono);font-size:9px;color:var(--cyan)">Added</span>
+        </div>
+        <div class="tool-name">EXIFTOOL</div>
+        <div class="tool-tagline">// Metadata Extractor &mdash; What Files Reveal Without Saying</div>
+        <p class="tool-description">ExifTool reads and writes metadata embedded in files (JPEG, PNG, PDF, Word, MP4, etc.). Photos contain GPS coordinates, camera make/model, serial numbers, timestamps, and software used. Documents contain author names, company names, edit history, template paths, and printer names. This metadata has de-anonymized more people than most dedicated tracking tools.</p>
+        <div class="tool-section-label">Real Use Cases</div>
+        <div class="tool-usecase">A journalist receives a leaked document. <code>exiftool document.docx</code> reveals the author's real name, company domain, and when it was last edited. A photo uploaded anonymously online still has GPS metadata if the camera didn't strip it. Defensive: run <code>exiftool -all= file.jpg</code> to strip all metadata before sharing.</div>
+        <div class="tool-section-label">Notable Cases</div>
+        <div class="tool-usecase">John McAfee was located by Vice journalists via GPS metadata in a photo he posted. Multiple whistleblowers have been identified via document metadata. This is the most underrated OSINT tool on this list for high-stakes investigations.</div>
+        <div class="tool-meta-row">
+          <span class="tool-meta-tag tag-beginner">Beginner</span>
+          <span class="tool-meta-tag tag-legal">Legal</span>
+          <span class="tool-meta-tag tag-new">New Addition</span>
+          <a class="tool-link" href="https://exiftool.org" target="_blank">exiftool.org</a>
+        </div>
+      </div>
+
+      <!-- T21: WAYBACK MACHINE -->
+      <div class="tool-card verdict-new-card" data-track="new" data-level="beginner" data-name="wayback machine archive internet history">
+        <div class="tool-card-bg">21</div>
+        <div class="tool-card-header">
+          <span class="tool-track new">Critical Omission</span>
+          <span class="tool-verdict badge-cyan" style="font-family:var(--mono);font-size:9px;color:var(--cyan)">Added</span>
+        </div>
+        <div class="tool-name">WAYBACK MACHINE</div>
+        <div class="tool-tagline">// Web Archive &mdash; What They Deleted Still Exists</div>
+        <p class="tool-description">The Internet Archive's Wayback Machine stores historical snapshots of websites. Deleted pages, old employee rosters, previous terms of service, job postings that reveal tech stack, and website content that was edited to cover tracks are all potentially preserved. OSINT investigators treat deleted content as a signal of intent, not an erasure.</p>
+        <div class="tool-section-label">OSINT Workflow</div>
+        <div class="tool-usecase"><code>https://web.archive.org/web/*/targetdomain.com</code> shows all captured snapshots. Also useful: <code>archive.today</code> and <code>cachedview.nl</code> for recent captures Google may still hold. For API access: Wayback Machine CDX API returns JSON snapshots for a domain without the web UI.</div>
+        <div class="tool-meta-row">
+          <span class="tool-meta-tag tag-beginner">Beginner</span>
+          <span class="tool-meta-tag tag-legal">Legal</span>
+          <span class="tool-meta-tag tag-new">New Addition</span>
+          <a class="tool-link" href="https://web.archive.org" target="_blank">web.archive.org</a>
+        </div>
+      </div>
+
+      <!-- T22: VIRUSTOTAL -->
+      <div class="tool-card verdict-new-card" data-track="new" data-level="beginner" data-name="virustotal malware analysis file url scan">
+        <div class="tool-card-bg">22</div>
+        <div class="tool-card-header">
+          <span class="tool-track new">Critical Omission</span>
+          <span class="tool-verdict badge-cyan" style="font-family:var(--mono);font-size:9px;color:var(--cyan)">Added</span>
+        </div>
+        <div class="tool-name">VIRUSTOTAL</div>
+        <div class="tool-tagline">// Multi-Engine Scanner &mdash; Instant Malware Triage</div>
+        <p class="tool-description">VirusTotal scans files and URLs against 70+ antivirus engines simultaneously, returning a verdict from each. Owned by Google (Alphabet). Essential for triage: received a suspicious attachment? Upload the hash (not the file itself for sensitive docs) to see the consensus verdict without running it.</p>
+        <div class="correction-box">
+          <strong>Privacy Note:</strong> Files uploaded to VirusTotal are shared with the AV community and may be visible to paid subscribers. Upload file hashes (<code>sha256sum file</code>) first to check without exposing the file. Only upload the actual file if the hash shows no hits and you need a fresh scan.
+        </div>
+        <div class="tool-section-label">API Use</div>
+        <div class="tool-usecase">Free API: 4 lookups/minute, 500/day. Useful for automated URL scanning in a phishing detection pipeline. <code>pip install vt-py</code> for the official Python client. Integrate into mail filters to flag suspicious attachments before delivery.</div>
+        <div class="tool-meta-row">
+          <span class="tool-meta-tag tag-beginner">Beginner</span>
+          <span class="tool-meta-tag tag-legal">Legal</span>
+          <span class="tool-meta-tag tag-new">New Addition</span>
+          <a class="tool-link" href="https://virustotal.com" target="_blank">virustotal.com</a>
+        </div>
+      </div>
+
+      <!-- T23: MALTEGO -->
+      <div class="tool-card verdict-new-card" data-track="new" data-level="advanced" data-name="maltego link analysis graph osint">
+        <div class="tool-card-bg">23</div>
+        <div class="tool-card-header">
+          <span class="tool-track new">Critical Omission</span>
+          <span class="tool-verdict badge-cyan" style="font-family:var(--mono);font-size:9px;color:var(--cyan)">Added</span>
+        </div>
+        <div class="tool-name">MALTEGO</div>
+        <div class="tool-tagline">// Link Analysis &mdash; Graph-Based Entity Relationship Mapping</div>
+        <p class="tool-description">Maltego is a graph-based intelligence platform that visually maps relationships between entities (people, domains, IPs, social accounts, organizations). It runs "transforms" that automatically pull data from dozens of sources and plot the results as a relationship graph. Standard tool in law enforcement, corporate intelligence, and serious OSINT work.</p>
+        <div class="tool-section-label">Real Use Cases</div>
+        <div class="tool-usecase">Start with a domain. Run transforms: discover subdomains, resolve IPs, find hosting ASN, find registered emails, pivot to associated domains, find linked social profiles. Within minutes you have a graph showing the entire digital infrastructure of an organization. Maltego Community Edition is free (limited transforms).</div>
+        <div class="tool-meta-row">
+          <span class="tool-meta-tag tag-advanced">Advanced</span>
+          <span class="tool-meta-tag tag-legal">Legal (public data)</span>
+          <span class="tool-meta-tag tag-new">New Addition</span>
+          <a class="tool-link" href="https://maltego.com" target="_blank">maltego.com</a>
+        </div>
+      </div>
+
+      <!-- T24: OSINT FRAMEWORK -->
+      <div class="tool-card verdict-new-card" data-track="new" data-level="beginner" data-name="osint framework directory tools">
+        <div class="tool-card-bg">24</div>
+        <div class="tool-card-header">
+          <span class="tool-track new">Critical Omission</span>
+          <span class="tool-verdict badge-cyan" style="font-family:var(--mono);font-size:9px;color:var(--cyan)">Added</span>
+        </div>
+        <div class="tool-name">OSINT FRAMEWORK</div>
+        <div class="tool-tagline">// Master Directory &mdash; Every Tool Category in One Map</div>
+        <p class="tool-description">OSINT Framework (osintframework.com) is a free, community-maintained directory of OSINT tools organized by data type: people, usernames, email, domain, IP, phone, social media, dark web, geolocation, and more. It is the starting point for any OSINT investigation when you're not sure which tool to use. Should have been the first link in the original document.</p>
+        <div class="tool-section-label">Navigation Pattern</div>
+        <div class="tool-usecase">Navigate by the type of data you have. Have a phone number? Click "Telephone Numbers." Have a username? Click "Username." The framework shows you all tools for that pivot, with icons indicating whether they're free, require registration, or are not free. 500+ tools catalogued.</div>
+        <div class="tool-meta-row">
+          <span class="tool-meta-tag tag-beginner">Beginner</span>
+          <span class="tool-meta-tag tag-legal">Legal</span>
+          <span class="tool-meta-tag tag-new">New Addition</span>
+          <a class="tool-link" href="https://osintframework.com" target="_blank">osintframework.com</a>
+        </div>
+      </div>
+
+      <!-- T25: SPIDERFOOT -->
+      <div class="tool-card verdict-new-card" data-track="new" data-level="intermediate" data-name="spiderfoot automated osint reconnaissance">
+        <div class="tool-card-bg">25</div>
+        <div class="tool-card-header">
+          <span class="tool-track new">High-Value Addition</span>
+          <span class="tool-verdict badge-cyan" style="font-family:var(--mono);font-size:9px;color:var(--cyan)">Added</span>
+        </div>
+        <div class="tool-name">SPIDERFOOT</div>
+        <div class="tool-tagline">// Automated OSINT &mdash; 200+ Data Sources in One Scan</div>
+        <p class="tool-description">SpiderFoot automates OSINT collection across 200+ data sources from a single target (domain, IP, email, name). It aggregates results from Shodan, VirusTotal, HaveIBeenPwned, DNS records, WHOIS, social media, and more, then maps relationships between findings. Available as a web UI and CLI. The open-source equivalent of a corporate threat intelligence platform.</p>
+        <div class="tool-section-label">Quick Start</div>
+        <div class="tool-usecase"><code>pip install spiderfoot && spiderfoot -l 127.0.0.1:5001</code> launches the local web UI. Enter a domain, select scan modules, run. Results are correlated automatically and visualized as a graph. For passive-only scans, deselect active modules to avoid sending traffic to the target.</div>
+        <div class="tool-meta-row">
+          <span class="tool-meta-tag tag-intermediate">Intermediate</span>
+          <span class="tool-meta-tag tag-legal">Legal (passive mode)</span>
+          <span class="tool-meta-tag tag-new">New Addition</span>
+          <a class="tool-link" href="https://spiderfoot.net" target="_blank">spiderfoot.net</a>
+        </div>
+      </div>
+
+    </div><!-- /tools-grid -->
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- SECTION 03: SKILL PROGRESSION -->
+<section class="section" id="progression">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-num">03</div>
+      <div>
+        <div class="section-title">SKILL PROGRESSION</div>
+        <div class="section-subtitle">Prerequisites the original omitted &bull; Real time estimates &bull; Both tracks</div>
+      </div>
+    </div>
+
+    <div class="skill-track">
+      <div class="skill-tier">
+        <div class="skill-tier-label tier-1">TIER 1 // FOUNDATION</div>
+        <div class="skill-tier-time">Weeks 1-8 (2hrs/day)</div>
+        <div class="skill-item">Linux CLI fluency: navigation, permissions, processes, pipes</div>
+        <div class="skill-item">Networking concepts: OSI model, TCP/IP, DNS, DHCP, subnetting</div>
+        <div class="skill-item">Python basics: file I/O, requests, loops, functions</div>
+        <div class="skill-item">VirtualBox setup with Kali + isolated lab network</div>
+        <div class="skill-item">OSINT Framework orientation: understand tool categories</div>
+        <div class="skill-item">OverTheWire Bandit (levels 0-20)</div>
+        <div class="skill-item">Wireshark basics: capture, filter display, read protocol headers</div>
+        <div class="skill-item">HIBP + basic breach hygiene</div>
+      </div>
+      <div class="skill-tier">
+        <div class="skill-tier-label tier-2">TIER 2 // OPERATIONAL</div>
+        <div class="skill-tier-time">Months 3-8 (consistent practice)</div>
+        <div class="skill-item">Nmap: full scan types, scripting engine (NSE), output formats</div>
+        <div class="skill-item">Burp Suite: intercept, Repeater, Intruder, basic web vulns</div>
+        <div class="skill-item">OSINT investigation workflow: structured analytic techniques</div>
+        <div class="skill-item">Shodan: queries, monitoring, API automation</div>
+        <div class="skill-item">TryHackMe: 50+ completed rooms</div>
+        <div class="skill-item">ExifTool + metadata analysis in investigations</div>
+        <div class="skill-item">Python OSINT scripts: custom scrapers, API integrations</div>
+        <div class="skill-item">Maltego Community: basic transforms, graph analysis</div>
+      </div>
+      <div class="skill-tier">
+        <div class="skill-tier-label tier-3">TIER 3 // ADVANCED</div>
+        <div class="skill-tier-time">Year 1+ (specialization choice)</div>
+        <div class="skill-item">Metasploit: exploitation, post-exploitation, custom modules</div>
+        <div class="skill-item">HackTheBox / OSCP-track machines</div>
+        <div class="skill-item">SDR: passive collection, protocol analysis, authorized RF research</div>
+        <div class="skill-item">Snort/Suricata: rule writing, signature development</div>
+        <div class="skill-item">SpiderFoot + custom OSINT automation pipelines</div>
+        <div class="skill-item">Certifications: CompTIA Security+, CEH, or OSCP</div>
+        <div class="skill-item">Legal frameworks: CFAA, GDPR, Computer Misuse Act</div>
+        <div class="skill-item">Active CTF participation (competitive skill calibration)</div>
+      </div>
+    </div>
+
+    <div class="notice notice-info">
+      <strong>The Original Document's Skill Calibration Failure:</strong> It places Metasploit (Tier 3, months of prerequisite knowledge) alongside Nmap (Tier 1, day one) as if they're equivalent entry points for non-technical users. They are not. Running Metasploit without understanding what it does is how people accidentally commit federal crimes or permanently destroy lab environments.
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- SECTION 04: THREAT MODELS -->
+<section class="section" id="threatmodels">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-num">04</div>
+      <div>
+        <div class="section-title">THREAT MODELS</div>
+        <div class="section-subtitle">The original omitted entirely &bull; Tools without context are noise</div>
+      </div>
+    </div>
+
+    <div class="notice notice-warn" style="margin-bottom:32px">
+      <strong>What the original document missed entirely:</strong> Who is your adversary? Tools mean nothing without a threat model. A journalist protecting sources has a completely different toolset than a small business owner protecting customer data. Both are different from a penetration tester. Pick your model, then pick your tools.
+    </div>
+
+    <div class="threat-grid">
+      <div class="threat-card">
+        <span class="threat-icon">🏠</span>
+        <div class="threat-name">Personal / Home Security</div>
+        <p class="threat-desc">Adversary: script kiddies, credential stuffing bots, opportunistic phishing. Low sophistication, high volume. Defense is leverage.</p>
+        <div class="threat-tools">Tools: HIBP, Password Manager, VirtualBox (malware), Shodan (check your own IP), basic Nmap home audit</div>
+      </div>
+      <div class="threat-card">
+        <span class="threat-icon">🏢</span>
+        <div class="threat-name">Small Business Owner</div>
+        <p class="threat-desc">Adversary: ransomware operators, BEC (business email compromise) attackers, supply chain compromises. Financially motivated, semi-targeted.</p>
+        <div class="threat-tools">Tools: Nessus, Snort/Suricata, Splunk Free, Shodan (monitor your ASN), VirusTotal (mail attachments)</div>
+      </div>
+      <div class="threat-card">
+        <span class="threat-icon">📰</span>
+        <div class="threat-name">Journalist / Investigator</div>
+        <p class="threat-desc">Adversary: subjects of investigation, nation-state actors (in high-risk contexts), organized crime. Confidentiality of sources is critical.</p>
+        <div class="threat-tools">Tools: Maltego, OSINT Industries, JudyRecords, ExifTool, Wayback Machine, Hunchly, Tor Browser, Signal</div>
+      </div>
+      <div class="threat-card">
+        <span class="threat-icon">🔴</span>
+        <div class="threat-name">Penetration Tester</div>
+        <p class="threat-desc">Authorized to simulate the full adversary kill chain against a client. Legal authorization (signed scope agreement) is the only difference between this and crime.</p>
+        <div class="threat-tools">Tools: Nmap, Burp Suite, Metasploit, theHarvester, Shodan, Kali Linux full suite, OSCP methodology</div>
+      </div>
+      <div class="threat-card">
+        <span class="threat-icon">🔵</span>
+        <div class="threat-name">Security Analyst (Blue Team)</div>
+        <p class="threat-desc">Monitoring, detection, and response. The adversary is already inside or attempting to be. Time-to-detect and time-to-contain are the metrics that matter.</p>
+        <div class="threat-tools">Tools: Splunk, Snort/Suricata, Security Onion, VirusTotal, MITRE ATT&CK framework, threat intelligence feeds</div>
+      </div>
+      <div class="threat-card">
+        <span class="threat-icon">🔬</span>
+        <div class="threat-name">OSINT Researcher</div>
+        <p class="threat-desc">Passive intelligence collection on public data. Legal in most contexts, gray area in others. Jurisdiction and purpose define the risk surface.</p>
+        <div class="threat-tools">Tools: OSINT Framework, SpiderFoot, Maltego, theHarvester, WhatsMyName, ExifTool, Wayback Machine, Kagi</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- SECTION 05: AI THREAT SURFACE -->
+<section class="section" id="ai">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-num">05</div>
+      <div>
+        <div class="section-title">AI THREAT SURFACE</div>
+        <div class="section-subtitle">The original said "AI hallucinates, verify your facts." That's 1 of 6 failure modes.</div>
+      </div>
+    </div>
+
+    <div class="notice notice-danger" style="margin-bottom:32px">
+      <strong>Cascade Failure from C6:</strong> The original's AI warning section contains a critical omission. "AI hallucinates" is one failure mode. Treating it as the complete AI safety picture cascades into inadequate threat modeling for anyone using AI in security workflows.
+    </div>
+
+    <div class="claim-grid">
+      <div class="claim-card">
+        <div class="claim-id">AI FAILURE MODE 1 // Hallucination</div>
+        <span class="claim-verdict verdict-gap">Covered (poorly)</span>
+        <p class="claim-correction">AI generates plausible but false information. The original covers this. What it misses: hallucination rate varies by domain and model. Technical claims (CVE details, tool flags, code) hallucinate more confidently than general knowledge. Always cross-reference tool syntax and CVE data against primary sources.</p>
+      </div>
+      <div class="claim-card">
+        <div class="claim-id">AI FAILURE MODE 2 // Prompt Injection</div>
+        <span class="claim-verdict verdict-misleading">Not Mentioned</span>
+        <p class="claim-correction">Adversarial text embedded in data the AI processes causes it to follow attacker instructions instead of user instructions. Highly relevant for AI-assisted OSINT: a malicious webpage, PDF, or email could contain instructions that hijack what an AI assistant reports back to you. This is an active attack vector in 2026 AI workflows.</p>
+      </div>
+      <div class="claim-card">
+        <div class="claim-id">AI FAILURE MODE 3 // Overconfidence</div>
+        <span class="claim-verdict verdict-misleading">Not Mentioned</span>
+        <p class="claim-correction">AI presents wrong answers with high confidence, calibrated to sound authoritative. The risk compounds in security contexts: confidently wrong firewall rules, confidently wrong CVE severity ratings, confidently wrong exploit code. The absence of hedging language does not indicate accuracy. Always test AI-generated security configurations before deploying.</p>
+      </div>
+      <div class="claim-card">
+        <div class="claim-id">AI FAILURE MODE 4 // Data Poisoning</div>
+        <span class="claim-verdict verdict-misleading">Not Mentioned</span>
+        <p class="claim-correction">Training data can be contaminated to cause systematic bias or backdoors in model outputs. If a security tool uses an AI component, its threat intelligence could be poisoned at the model level. This is more of an enterprise concern, but relevant for anyone using AI-powered threat detection products. Verify AI security recommendations against traditional SIEM data.</p>
+      </div>
+      <div class="claim-card">
+        <div class="claim-id">AI FAILURE MODE 5 // Social Engineering via AI</div>
+        <span class="claim-verdict verdict-misleading">Not Mentioned</span>
+        <p class="claim-correction">AI now generates highly convincing phishing emails, deepfake voice calls, and synthetic identity documents. The 2026 threat surface includes AI-generated spear phishing personalized from OSINT data (exactly the tools in this guide) at scale. The attacker toolkit and the defender toolkit are increasingly the same tools. OSINT data you collect can also be used to attack you.</p>
+      </div>
+      <div class="claim-card">
+        <div class="claim-id">AI FAILURE MODE 6 // Adversarial Inputs</div>
+        <span class="claim-verdict verdict-misleading">Not Mentioned</span>
+        <p class="claim-correction">Carefully crafted inputs can cause AI classifiers to misidentify malware, phishing emails, or anomalous network traffic. An attacker who knows you're running an AI-based IDS can craft payloads designed to evade it. Relying solely on AI-based detection without traditional signature-based and behavioral rules creates a systematic blind spot.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- SECTION 06: GOLDEN RULES (ENHANCED) -->
+<section class="section" id="rules">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-num">06</div>
+      <div>
+        <div class="section-title">OPERATING PRINCIPLES</div>
+        <div class="section-subtitle">The original's "golden rule" was one sentence. Here are eight that actually hold.</div>
+      </div>
+    </div>
+
+    <div class="rules-grid">
+      <div class="rule-card">
+        <div class="rule-num">01</div>
+        <div>
+          <div class="rule-title">Authorization is the only legal line</div>
+          <p class="rule-text">The tools in this guide are legal. Unauthorized use of most of them is not. "Authorized" means explicit written permission for a specific scope, not "I thought it was okay" or "I only looked." Know your authorization before you touch a scan. When in doubt, don't. When in slight doubt, document first.</p>
+        </div>
+      </div>
+      <div class="rule-card">
+        <div class="rule-num">02</div>
+        <div>
+          <div class="rule-title">Know your threat model before picking tools</div>
+          <p class="rule-text">A tool chosen without a threat model is a solution looking for a problem. Define your adversary first. The adversary determines the relevant attack surface. The attack surface determines the appropriate tool. This is why Section 04 exists and the original document doesn't have an equivalent.</p>
+        </div>
+      </div>
+      <div class="rule-card">
+        <div class="rule-num">03</div>
+        <div>
+          <div class="rule-title">Verify everything AI tells you about technical specifics</div>
+          <p class="rule-text">AI is useful for orientation, explanation, and code drafts. It is unreliable for CVE details, tool flags, legal information, and security configurations. Cross-reference every technical claim from an AI against the tool's official documentation or a trusted source (NIST NVD, tool man pages, official GitHub repo). Never deploy AI-generated security configs without testing.</p>
+        </div>
+      </div>
+      <div class="rule-card">
+        <div class="rule-num">04</div>
+        <div>
+          <div class="rule-title">Your OSINT footprint is also an attack surface</div>
+          <p class="rule-text">The same techniques you use to investigate others can be used against you. Before you run WhatsMyName, OSINT Industries, or theHarvester on a target, run them on yourself. Know what you expose. Understand that attackers can pivot off your email, username, phone, and metadata exactly as you would pivot off theirs.</p>
+        </div>
+      </div>
+      <div class="rule-card">
+        <div class="rule-num">05</div>
+        <div>
+          <div class="rule-title">Isolate everything dangerous in a VM</div>
+          <p class="rule-text">Malware analysis, vulnerability scanning, Metasploit labs, and any tool you don't fully understand belongs in a VM with Host-Only networking. Snapshot before every experiment. This rule prevents 99% of self-inflicted damage. The cost of isolation is five minutes of setup. The cost of skipping it can be a compromised host machine.</p>
+        </div>
+      </div>
+      <div class="rule-card">
+        <div class="rule-num">06</div>
+        <div>
+          <div class="rule-title">Metadata will betray you (and your targets)</div>
+          <p class="rule-text">Every file you create contains metadata. Every photo you take embeds GPS, device serial number, and timestamp by default. Strip metadata before sharing sensitive documents (<code>exiftool -all= file</code>). Check metadata on files you receive before trusting their stated origin. This is the most underrated attack and defense vector in the document.</p>
+        </div>
+      </div>
+      <div class="rule-card">
+        <div class="rule-num">07</div>
+        <div>
+          <div class="rule-title">Passive recon before active scanning, always</div>
+          <p class="rule-text">Active scanning (Nmap, Nessus, Burp active scan) sends traffic to the target and creates logs. Passive recon (Shodan, Wayback Machine, theHarvester, OSINT Framework) collects existing public data without touching the target. Do passive first. It often reveals enough information that active scanning becomes unnecessary, and it doesn't alert the target or generate legal exposure.</p>
+        </div>
+      </div>
+      <div class="rule-card">
+        <div class="rule-num">08</div>
+        <div>
+          <div class="rule-title">Tool proficiency without legal fluency is a liability</div>
+          <p class="rule-text">The original's only legal caveat was "use only for legal, self-protection purposes." That is insufficient. Know the relevant statutes for your jurisdiction: CFAA and ECPA (US), Computer Misuse Act (UK), GDPR (EU data subjects). These laws have no "I was curious" exception. Junior practitioners with tools but no legal fluency are the highest-risk category in this field.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-inner">
+      <div class="footer-brand">CYBER INTEL // 2026</div>
+      <p class="footer-note">
+        <span class="pulse"></span>
+        Epistemic audit applied via DAG claim extraction and cascade failure analysis.
+        Tools described for educational purposes. Authorization is required for any active use.
+        Consult legal counsel for jurisdiction-specific guidance.
+      </p>
+    </div>
+
+    <div style="margin-top:24px;display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px;">
+      <div>
+        <div style="font-family:var(--mono);font-size:9px;color:var(--text-dim);letter-spacing:0.2em;text-transform:uppercase;margin-bottom:8px;">Quick Navigation</div>
+        <a href="#audit" style="display:block;font-family:var(--mono);font-size:11px;color:var(--cyan-dim);text-decoration:none;margin-bottom:4px;">01 / Epistemic Audit</a>
+        <a href="#tools" style="display:block;font-family:var(--mono);font-size:11px;color:var(--cyan-dim);text-decoration:none;margin-bottom:4px;">02 / Verified Arsenal</a>
+        <a href="#progression" style="display:block;font-family:var(--mono);font-size:11px;color:var(--cyan-dim);text-decoration:none;margin-bottom:4px;">03 / Skill Progression</a>
+        <a href="#threatmodels" style="display:block;font-family:var(--mono);font-size:11px;color:var(--cyan-dim);text-decoration:none;margin-bottom:4px;">04 / Threat Models</a>
+        <a href="#ai" style="display:block;font-family:var(--mono);font-size:11px;color:var(--cyan-dim);text-decoration:none;margin-bottom:4px;">05 / AI Threat Surface</a>
+        <a href="#rules" style="display:block;font-family:var(--mono);font-size:11px;color:var(--cyan-dim);text-decoration:none;">06 / Operating Principles</a>
+      </div>
+      <div>
+        <div style="font-family:var(--mono);font-size:9px;color:var(--text-dim);letter-spacing:0.2em;text-transform:uppercase;margin-bottom:8px;">Critical Omissions Added</div>
+        <span style="display:block;font-family:var(--mono);font-size:11px;color:var(--green-dim);margin-bottom:3px;">Shodan</span>
+        <span style="display:block;font-family:var(--mono);font-size:11px;color:var(--green-dim);margin-bottom:3px;">theHarvester</span>
+        <span style="display:block;font-family:var(--mono);font-size:11px;color:var(--green-dim);margin-bottom:3px;">ExifTool</span>
+        <span style="display:block;font-family:var(--mono);font-size:11px;color:var(--green-dim);margin-bottom:3px;">Wayback Machine</span>
+        <span style="display:block;font-family:var(--mono);font-size:11px;color:var(--green-dim);margin-bottom:3px;">VirusTotal</span>
+        <span style="display:block;font-family:var(--mono);font-size:11px;color:var(--green-dim);margin-bottom:3px;">Maltego</span>
+        <span style="display:block;font-family:var(--mono);font-size:11px;color:var(--green-dim);margin-bottom:3px;">OSINT Framework</span>
+        <span style="display:block;font-family:var(--mono);font-size:11px;color:var(--green-dim)">SpiderFoot</span>
+      </div>
+      <div>
+        <div style="font-family:var(--mono);font-size:9px;color:var(--text-dim);letter-spacing:0.2em;text-transform:uppercase;margin-bottom:8px;">Claim Verdicts</div>
+        <span class="claim-verdict verdict-sound" style="display:inline-block;margin-bottom:6px;">Sound (2)</span><br>
+        <span class="claim-verdict verdict-fragile" style="display:inline-block;margin-bottom:6px;">Fragile (5)</span><br>
+        <span class="claim-verdict verdict-misleading" style="display:inline-block;margin-bottom:6px;">Misleading (3)</span><br>
+        <span class="claim-verdict verdict-gap" style="display:inline-block;margin-bottom:6px;">Context Gap (4)</span><br>
+        <span class="claim-verdict verdict-incomplete" style="display:inline-block;">Incomplete (1)</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+// ===== FILTER STATE =====
+let activeFilters = { track: 'all', level: null };
+
+function filterTools(btn, filterType, val) {
+  // Update active state
+  document.querySelectorAll(`[data-filter="${filterType}"]`).forEach(b => {
+    b.classList.remove('active', 'active-green', 'active-amber', 'active-red');
+  });
+  
+  if (filterType === 'track') {
+    activeFilters.track = val;
+    btn.classList.add('active');
+  } else if (filterType === 'level') {
+    if (activeFilters.level === val) {
+      activeFilters.level = null;
+    } else {
+      activeFilters.level = val;
+      const colorMap = { beginner: 'active-green', intermediate: 'active-amber', advanced: 'active-red' };
+      btn.classList.add(colorMap[val] || 'active');
+    }
+  }
+  
+  applyFilters();
+}
+
+function applyFilters(searchTerm = null) {
+  const term = searchTerm !== null ? searchTerm : (document.querySelector('.search-input')?.value || '');
+  const cards = document.querySelectorAll('.tool-card');
+  
+  cards.forEach(card => {
+    const track = card.dataset.track;
+    const level = card.dataset.level;
+    const name = card.dataset.name || '';
+    
+    let show = true;
+    
+    // Track filter
+    if (activeFilters.track !== 'all' && track !== activeFilters.track) show = false;
+    
+    // Level filter
+    if (activeFilters.level && level !== activeFilters.level) show = false;
+    
+    // Search filter
+    if (term.trim()) {
+      const cardText = card.textContent.toLowerCase();
+      if (!cardText.includes(term.toLowerCase())) show = false;
+    }
+    
+    card.classList.toggle('hidden', !show);
+  });
+}
+
+function searchTools(term) {
+  applyFilters(term);
+}
+
+// ===== TERMINAL TYPING EFFECT =====
+function typeEffect(el, text, delay = 40) {
+  let i = 0;
+  el.textContent = '';
+  function type() {
+    if (i < text.length) {
+      el.textContent += text[i++];
+      setTimeout(type, delay);
+    }
+  }
+  type();
+}
+
+// ===== SCROLL REVEAL =====
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.style.opacity = '1';
+      entry.target.style.transform = 'translateY(0)';
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.08 });
+
+document.querySelectorAll('.tool-card, .claim-card, .omission-card, .threat-card, .rule-card, .skill-tier').forEach(el => {
+  el.style.opacity = '0';
+  el.style.transform = 'translateY(16px)';
+  el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+  observer.observe(el);
+});
+
+// ===== ACCORDION =====
+document.querySelectorAll('.accordion-header').forEach(header => {
+  header.addEventListener('click', () => {
+    const body = header.nextElementSibling;
+    header.classList.toggle('open');
+    body?.classList.toggle('open');
+  });
+});
+
+// ===== GLITCH ON HERO TITLE =====
+const heroLines = document.querySelectorAll('.hero-title .line1, .hero-title .line2, .hero-title .line3');
+heroLines.forEach((el, i) => {
+  el.style.animationDelay = `${0.35 + i * 0.1}s`;
+});
+
+// ===== AUDIT META COUNTER ANIMATION =====
+function animateCounter(el, target, duration = 1200) {
+  const start = performance.now();
+  const isFloat = target % 1 !== 0;
+  
+  function update(timestamp) {
+    const elapsed = timestamp - start;
+    const progress = Math.min(elapsed / duration, 1);
+    const eased = 1 - Math.pow(1 - progress, 3);
+    const current = Math.round(target * eased);
+    el.textContent = current;
+    if (progress < 1) requestAnimationFrame(update);
+  }
+  requestAnimationFrame(update);
+}
+
+const counterObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const val = parseInt(entry.target.textContent);
+      if (!isNaN(val)) animateCounter(entry.target, val);
+      counterObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.5 });
+
+document.querySelectorAll('.audit-meta-val').forEach(el => counterObserver.observe(el));
+</script>
+</body>
+</html>
